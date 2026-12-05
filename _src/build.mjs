@@ -1,0 +1,273 @@
+// Сборка сайта: node build.mjs
+// Читает data/site.json и data/offers.json, проверяет маркировку рекламы и собирает dist/.
+// Тестовые предложения ("test": true) попадают на сайт только при SHOW_TEST=1 (для локального просмотра).
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const DIST = path.join(ROOT, 'dist');
+const SHOW_TEST = process.env.SHOW_TEST === '1';
+
+const readJson = f => {
+  const p = path.join(ROOT, 'data', f);
+  try { return JSON.parse(fs.readFileSync(p, 'utf8')); }
+  catch (e) { fail([`Файл data/${f} не читается как JSON: ${e.message}`, 'Частая причина: лишняя или пропущенная запятая, кавычки «ёлочки» вместо "прямых".']); }
+};
+function fail(lines){
+  console.error('\n\x1b[31mСБОРКА ОСТАНОВЛЕНА\x1b[0m');
+  for (const l of lines) console.error('  • ' + l);
+  console.error('');
+  process.exit(1);
+}
+
+const site = readJson('site.json');
+const data = readJson('offers.json');
+
+/* ---------- проверка данных ---------- */
+const errors = [];
+const sectionIds = new Set((data.sections || []).map(s => s.id));
+const BANNED_HOSTS = /(^|\.)(instagram\.com|facebook\.com|fb\.com|fb\.me|whatsapp\.com|wa\.me)$/i;
+const ids = new Set();
+(data.offers || []).forEach((o, i) => {
+  const where = `Предложение №${i + 1}${o.title ? ` («${o.title}»)` : ''}`;
+  const need = (k, label) => { if (!o[k] || !String(o[k]).trim()) errors.push(`${where}: не заполнено поле "${k}" (${label}).`); };
+  need('id', 'короткий уникальный код'); need('title', 'название'); need('url', 'ссылка');
+  need('advertiser', 'рекламодатель'); need('inn', 'ИНН рекламодателя'); need('erid', 'токен erid');
+  if (o.id && ids.has(o.id)) errors.push(`${where}: id "${o.id}" уже используется другим предложением.`);
+  ids.add(o.id);
+  if (o.section && !sectionIds.has(o.section)) errors.push(`${where}: раздела "${o.section}" нет. Есть: ${[...sectionIds].join(', ')}.`);
+  if (!o.section) errors.push(`${where}: не указан раздел "section".`);
+  if (o.inn && !/^(\d{10}|\d{12})$/.test(String(o.inn).trim())) errors.push(`${where}: ИНН "${o.inn}" должен состоять из 10 или 12 цифр.`);
+  if (o.erid && /\s/.test(String(o.erid).trim())) errors.push(`${where}: в erid не должно быть пробелов.`);
+  if (o.url) {
+    let u; try { u = new URL(o.url); } catch { errors.push(`${where}: ссылка "${o.url}" некорректна (нужно https://...).`); }
+    if (u && u.protocol !== 'https:') errors.push(`${where}: ссылка должна начинаться с https://.`);
+    if (u && BANNED_HOSTS.test(u.hostname)) errors.push(`${where}: ссылки на Instagram, Facebook и WhatsApp запрещены.`);
+  }
+  if (/\bvpn\b|впн/i.test(`${o.title} ${o.text} ${o.advertiser}`)) errors.push(`${where}: реклама VPN запрещена.`);
+});
+if (errors.length) fail(errors);
+
+/* ---------- помощники ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const withErid = (url, erid) => { const u = new URL(url); u.searchParams.set('erid', String(erid).trim()); return u.toString(); };
+const year = new Date().getFullYear();
+const base = site.domain ? `https://${site.domain}` : '';
+
+const MID = Number(site.metrikaId);
+const metrika = site.metrikaId ? `
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${MID}','ym');ym(${MID},'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/${MID}" style="position:absolute;left:-9999px" alt=""></div></noscript>` : '';
+
+const BULB_SMALL = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="12" fill="#f7d65a"/><rect x="15" y="27" width="10" height="9" rx="2" fill="#bdbab2"/><circle cx="16" cy="14" r="2.4" fill="#111"/><circle cx="24" cy="14" r="2.4" fill="#111"/><path d="M15 19q5 5 10 0" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
+
+function layout({ title, description, pathName, body }){
+  return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${base ? `<link rel="canonical" href="${base}${pathName}">` : ''}
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">${metrika}
+</head>
+<body>
+<a class="skip" href="#content">К содержимому</a>
+<canvas id="threads" aria-hidden="true"></canvas>
+<div class="hud" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">${BULB_SMALL}${esc(site.name)}</a>
+    <a class="nav-link" href="/reklama/">О рекламе</a>
+  </header>
+${body}
+  <footer>
+    <span>© ${year} ${esc(site.name)}</span>
+    <nav aria-label="Служебные страницы"><a href="/reklama/">О рекламе</a><a href="/privacy/">Политика конфиденциальности</a><a href="/contacts/">Контакты</a></nav>
+  </footer>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+`;
+}
+
+/* ---------- главная ---------- */
+const offers = (data.offers || []).filter(o => SHOW_TEST || !o.test);
+let n = 0;
+const sectionsHtml = data.sections.map((s, i) => {
+  const items = offers.filter(o => o.section === s.id);
+  const list = items.length ? `<ul class="offers">${items.map(o => { n++; return `
+      <li class="offer">
+        <div class="logo" aria-hidden="true">${o.logo ? `<img src="${esc(o.logo)}" alt="" width="64" height="64" loading="lazy">` : 'лого'}</div>
+        <h3>${esc(o.title)}${o.test ? ' <span class="test">ТЕСТ</span>' : ''}</h3>
+        ${o.text ? `<p>${esc(o.text)}</p>` : ''}
+        ${o.tags?.length ? `<ul class="tags">${o.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        <a class="go" href="${esc(withErid(o.url, o.erid))}" target="_blank" rel="sponsored noopener noreferrer">На сайт <span aria-hidden="true">→</span></a>
+        <div class="ad"><b>Реклама</b> · ${esc(o.advertiser)} · ИНН ${esc(o.inn)} · erid: ${esc(o.erid)}</div>
+      </li>`; }).join('')}
+    </ul>` : `<p class="soon">Подбираем предложения для этого раздела. Пока можно прочитать заметку ниже.</p>`;
+  const note = s.note ? `<aside class="note"><div class="label">Заметка на полях</div><h3>${esc(s.note.title)}</h3><ol>${s.note.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol></aside>` : '';
+  return `
+  <section class="sec" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-h">
+    <div class="sec-head"><span class="para" aria-hidden="true">§${i + 1}</span><h2 id="${esc(s.id)}-h">${esc(s.title)}</h2><p>${esc(s.lede)}</p></div>
+    ${list}
+    ${note}
+  </section>`;
+}).join('');
+
+const toc = data.sections.map((s, i) => `<a href="#${esc(s.id)}"><i>§${i + 1}</i>${esc(s.title)}</a>`).join('');
+const first = data.sections[0]?.id || 'catalog';
+
+const home = layout({
+  title: `${site.name} — книги, курсы и подготовка по математике, физике и информатике`,
+  description: 'Книги, подготовка к ЕГЭ, ОГЭ и олимпиадам, курсы программирования и техника для учёбы. С короткими подсказками, как выбирать.',
+  pathName: '/',
+  body: `
+  <section class="hero">
+    <div class="stage" id="stage">
+      <svg class="bulb" viewBox="0 0 100 130" aria-hidden="true">
+        <circle cx="50" cy="45" r="38" fill="#f7d65a"/>
+        <rect x="34" y="84" width="32" height="10" rx="3" fill="#9c9a94"/><rect x="34" y="96" width="32" height="10" rx="3" fill="#7d7b76"/><rect x="38" y="108" width="24" height="9" rx="4" fill="#5f5d59"/>
+        <circle cx="38" cy="38" r="8" fill="#fff"/><circle cx="62" cy="38" r="8" fill="#fff"/><circle cx="39" cy="39" r="4.4" fill="#111"/><circle cx="61" cy="39" r="4.4" fill="#111"/>
+        <path d="M35 56q15 14 30 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="hint" aria-hidden="true">коснись нитей · листай вниз</div>
+    </div>
+    <div class="hero-text">
+      <div class="kicker">Математика · физика · информатика</div>
+      <h1>Всё <em>полезное</em> для тех, кто учит точные науки</h1>
+      <p class="lede">Книги, подготовка к ЕГЭ, ОГЭ и олимпиадам, курсы программирования и техника для учёбы. С короткими подсказками, как выбирать.</p>
+      <a class="cta" href="#${esc(first)}">Смотреть подборку <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="intro" aria-labelledby="what">
+    <h2 id="what">Что это за страница</h2>
+    <p>Мы собрали в одном месте то, что пригодится, если вы занимаетесь математикой, физикой или программированием: в школе, в вузе или просто для себя. В каждом разделе есть короткая заметка о том, на что смотреть при выборе. Часть ссылок партнёрские: это реклама, и она подписана у каждого предложения.</p>
+    <ul class="who">
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#f7d65a" stroke-width="1"><path d="M4 40 L40 40 M4 40 L4 4"/><path d="M4 31 L13 40 M4 22 L22 40 M4 13 L31 40 M4 4 L40 40" opacity=".7"/></g></svg><div><b>Школьникам и студентам</b><span>Задачники, подготовка к экзаменам и олимпиадам, первые шаги в коде.</span></div></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#3fe0c5" stroke-width="1"><circle cx="22" cy="22" r="18"/><path d="M22 4 L22 40 M4 22 L40 22 M9 9 L35 35 M35 9 L9 35" opacity=".6"/></g></svg><div><b>Родителям</b><span>Понятные описания без обещаний «сто баллов за месяц» и подсказки, на что смотреть перед оплатой.</span></div></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#ff4fa3" stroke-width="1"><path d="M4 22 Q13 2 22 22 T40 22"/><path d="M4 22 Q13 42 22 22 T40 22" opacity=".6"/></g></svg><div><b>Всем, кто любит науку</b><span>Научпоп, который интересно читать вечером, и вещи для домашних опытов.</span></div></li>
+    </ul>
+  </section>
+
+  <nav class="toc" id="toc" aria-label="Разделы">${toc}</nav>
+  <main id="content">${sectionsHtml}
+
+  <section class="sec" aria-labelledby="faq-h">
+    <div class="sec-head"><span class="para" aria-hidden="true">?</span><h2 id="faq-h">Частые вопросы</h2></div>
+    <div class="faq">
+      <details><summary>Это реклама?</summary><p>Да, часть ссылок партнёрские. У каждого такого предложения прямо в списке написано «Реклама», указаны рекламодатель, его ИНН и идентификатор рекламы (erid). Если вы покупаете по ссылке, мы можем получить вознаграждение. Цена для вас от этого не меняется. Подробнее — на странице <a href="/reklama/">о рекламе</a>.</p></details>
+      <details><summary>Как предложения попадают в список?</summary><p>Мы добавляем только то, что относится к учёбе и точным наукам. Место в списке не гарантирует качество: перед оплатой прочитайте условия, отзывы и правила возврата на сайте продавца.</p></details>
+      <details><summary>Почему здесь нет цен и скидок?</summary><p>Цены и акции меняются, а показывать устаревшие цифры нечестно. Актуальные условия всегда на сайте продавца.</p></details>
+      <details><summary>Мне меньше 18. Можно покупать?</summary><p>Покупки и подписки лучше оформлять вместе с родителями: многие курсы списывают деньги регулярно, это стоит обсудить заранее.</p></details>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-h">
+    <h2 id="about-h">Кто ведёт страницу</h2>
+    <p>Страницу делает автор YouTube-канала «${esc(site.youtubeTitle)}», где мы разбираем красивые задачи, парадоксы и олимпиадную математику. Сюда приходят не только зрители канала, поэтому подборка написана так, чтобы она была понятна без видео.</p>
+    <div class="links">${site.youtube ? `<a href="${esc(site.youtube)}" target="_blank" rel="noopener">YouTube</a>` : ''}${site.telegram ? `<a href="${esc(site.telegram)}" target="_blank" rel="noopener">Telegram</a>` : ''}<a href="/contacts/">Написать нам</a></div>
+  </section>
+  </main>`
+});
+
+/* ---------- служебные страницы ---------- */
+const contactLine = site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : (site.telegram ? `<a href="${esc(site.telegram)}">Telegram</a>` : 'через страницу <a href="/contacts/">контактов</a>');
+const docPage = (pathName, title, description, inner) => layout({ title: `${title} — ${site.name}`, description, pathName,
+  body: `<main id="content"><article class="doc">${inner}</article><a class="back" href="/">← На главную</a></main>` });
+
+const reklama = docPage('/reklama/', 'О рекламе', 'Кто размещает рекламу на сайте, как она маркируется и куда писать с вопросами.', `
+  <h1>О рекламе</h1>
+  <p class="meta">Обновлено: ${new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  <h2>Кто размещает рекламу</h2>
+  <p>Сайт ведёт автор YouTube-канала «${esc(site.youtubeTitle)}». Часть ссылок на сайте — партнёрские: если вы переходите по ним и что-то покупаете, мы можем получить вознаграждение от рекламодателя. Цена для вас от этого не меняется.</p>
+  <h2>Как маркируется реклама</h2>
+  <p>Каждое рекламное предложение подписано прямо в списке, без наведения мыши и всплывающих окон:</p>
+  <ul>
+    <li>пометка «Реклама»;</li>
+    <li>название рекламодателя;</li>
+    <li>ИНН рекламодателя;</li>
+    <li>идентификатор рекламы <code>erid</code>, который присваивается при регистрации рекламы в Едином реестре интернет-рекламы. Он также передаётся в ссылке.</li>
+  </ul>
+  <p>Рекламные ссылки размечены атрибутом <code>rel="sponsored"</code>.</p>
+  <h2>Что мы не размещаем</h2>
+  <ul>
+    <li>выдуманные скидки, цены, рейтинги, таймеры и «осталось два места»;</li>
+    <li>рекламу VPN-сервисов;</li>
+    <li>ссылки на Instagram, Facebook и WhatsApp.</li>
+  </ul>
+  <p>Цены и условия мы не показываем: они меняются, актуальные всегда на сайте продавца. Место в списке не гарантирует качество товара или курса, перед оплатой читайте условия продавца. Если вам меньше 18 лет, оформляйте покупки и подписки вместе с родителями.</p>
+  <h2>Вопросы и жалобы</h2>
+  <p>Если вы нашли ошибку в маркировке или считаете рекламу некорректной, напишите нам: ${contactLine}.</p>`);
+
+const privacy = docPage('/privacy/', 'Политика конфиденциальности', 'Какие данные собирает сайт и как они используются.', `
+  <h1>Политика конфиденциальности</h1>
+  <p class="meta">Обновлено: ${new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+  <h2>Что это за сайт</h2>
+  <p>Это информационная страница с подборкой книг, курсов и товаров для учёбы. На сайте нет регистрации, личного кабинета, форм и приёма платежей. Мы не просим и не храним ваши имя, телефон, адрес или платёжные данные.</p>
+  <h2>Какие данные собираются автоматически</h2>
+  ${site.metrikaId ? `<p>Мы используем сервис веб-аналитики Яндекс Метрика (ООО «Яндекс»). Он с помощью файлов cookie собирает обезличенные сведения: какие страницы открывались, с какого устройства и браузера, из какого региона, по каким ссылкам были переходы. Также включён Вебвизор: он записывает обезличенные действия на странице (прокрутку, клики, движения мыши), чтобы мы видели, удобно ли пользоваться сайтом. Эти данные нужны, чтобы понимать, какие разделы полезны, и улучшать сайт. Подробнее о том, как Яндекс обрабатывает данные: <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">политика конфиденциальности Яндекса</a>.</p>` : `<p>Сайт может использовать сервисы веб-аналитики, которые с помощью файлов cookie собирают обезличенные сведения о посещениях: страницы, устройство, браузер, регион. Эти данные нужны, чтобы улучшать сайт.</p>`}
+  <p>Хостинг сайта (GitHub Pages) может записывать технические журналы запросов, в том числе IP-адрес, для обеспечения работы и безопасности.</p>
+  <h2>Переходы на сайты партнёров</h2>
+  <p>Когда вы нажимаете «На сайт», вы переходите на сайт продавца. В ссылке передаётся идентификатор рекламы (erid) и, при необходимости, партнёрская метка. Дальше действуют правила и политика конфиденциальности этого продавца, мы не получаем от него ваши персональные данные.</p>
+  <h2>Как отказаться от cookie</h2>
+  <p>Вы можете запретить или удалить cookie в настройках браузера. Сайт продолжит работать.</p>
+  <h2>Контакты</h2>
+  <p>По вопросам, связанным с данными, пишите: ${contactLine}.</p>`);
+
+const contacts = docPage('/contacts/', 'Контакты', 'Как связаться с автором сайта и канала.', `
+  <h1>Контакты</h1>
+  <p>Сайт ведёт автор YouTube-канала «${esc(site.youtubeTitle)}». Пишите по вопросам рекламы, сотрудничества и с замечаниями о сайте.</p>
+  <ul>
+    ${site.email ? `<li>Почта: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>` : ''}
+    ${site.telegram ? `<li>Telegram: <a href="${esc(site.telegram)}" target="_blank" rel="noopener">${esc(site.telegram.replace(/^https?:\/\//, ''))}</a></li>` : ''}
+    ${site.youtube ? `<li>YouTube: <a href="${esc(site.youtube)}" target="_blank" rel="noopener">${esc(site.youtubeTitle)}</a></li>` : ''}
+  </ul>`);
+
+const notFound = docPage('/404.html', 'Страница не найдена', 'Такой страницы нет.', `
+  <h1>Такой страницы нет</h1><p>Возможно, ссылка устарела. Вся подборка — на <a href="/">главной</a>.</p>`);
+
+/* ---------- запись ---------- */
+fs.rmSync(DIST, { recursive: true, force: true });
+const out = (rel, content) => { const p = path.join(DIST, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, content); };
+out('index.html', home);
+out('reklama/index.html', reklama);
+out('privacy/index.html', privacy);
+out('contacts/index.html', contacts);
+out('404.html', notFound);
+fs.cpSync(path.join(ROOT, 'src', 'assets'), path.join(DIST, 'assets'), { recursive: true });
+if (fs.existsSync(path.join(ROOT, 'public'))) fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
+if (site.domain) {
+  out('CNAME', site.domain + '\n');
+  out('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
+  out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/reklama/', '/privacy/', '/contacts/'].map(p => `  <url><loc>${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+}
+out('.nojekyll', '');
+
+/* ---------- публикация в корень репозитория ---------- */
+// GitHub Pages отдаёт корень ветки main, поэтому готовый сайт копируется туда.
+// С SHOW_TEST=1 сборка остаётся только в _src/dist, чтобы тестовые карточки не попали на сайт.
+const SITE_ROOT = path.resolve(ROOT, '..');
+const GENERATED = ['index.html', '404.html', 'reklama', 'privacy', 'contacts', 'assets', 'robots.txt', 'sitemap.xml', 'CNAME', '.nojekyll'];
+if (!SHOW_TEST && process.env.NO_PUBLISH !== '1' && fs.existsSync(path.join(SITE_ROOT, '.git'))) {
+  for (const f of fs.readdirSync(DIST)) if (!GENERATED.includes(f)) GENERATED.push(f);
+  for (const f of GENERATED) fs.rmSync(path.join(SITE_ROOT, f), { recursive: true, force: true });
+  fs.cpSync(DIST, SITE_ROOT, { recursive: true });
+  console.log('Сайт скопирован в корень репозитория — осталось сделать commit и push.');
+}
+
+const hidden = (data.offers || []).length - offers.length;
+console.log(`Готово: dist/ · разделов ${data.sections.length} · предложений на сайте ${offers.length}${hidden ? ` (тестовых скрыто: ${hidden}, показать: SHOW_TEST=1)` : ''}`);
+if (!site.email) console.warn('\x1b[33mВнимание:\x1b[0m в data/site.json не указан email — на странице контактов его не будет.');

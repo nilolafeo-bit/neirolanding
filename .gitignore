@@ -1,8 +1,3 @@
-# Служебные снимки экрана и артефакты проверки — в репозиторий не идут
+_src/dist/
+node_modules/
 .playwright-mcp/
-review-*.png
-rev_*.png
-check-*.png
-favicheck.png
-legacy-*.png
-v[0-9].png
