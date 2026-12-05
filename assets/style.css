@@ -140,3 +140,30 @@ footer a:hover{color:var(--ink)}
 .skip{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--sun);color:var(--on-sun);padding:8px 14px;border-radius:8px;font-weight:600}
 .skip:focus{left:12px}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:6px}
+
+/* ---------- задача недели ---------- */
+.problem{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 20px;display:grid;gap:12px;margin-bottom:28px}
+.problem h2{font:700 24px/1.2 var(--display)}
+.problem h2 i{font-weight:400;color:var(--sun)}
+.problem > p{color:var(--soft);max-width:64ch;font-size:17px}
+.problem details{border-top:1px solid var(--line);padding-top:4px}
+.problem summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--sun)}
+.problem summary::-webkit-details-marker{display:none}
+.problem details p{color:var(--ink);max-width:64ch;padding-bottom:6px}
+.problem .more{justify-self:start;display:inline-flex;align-items:center;min-height:44px;color:var(--soft);font-weight:500}
+.problem .more:hover{color:var(--sun)}
+@media (min-width:760px){.problem{padding:32px}.problem h2{font-size:30px}}
+
+/* ---------- «Кто вы?» ---------- */
+.who-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}
+.who-pick[hidden]{display:none}
+.who-pick span{font:italic 400 18px var(--display);color:var(--soft);margin-right:4px}
+.who-pick button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(9,9,11,.7);color:var(--ink);font:500 15px var(--text);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.who-pick button:hover{border-color:var(--sun)}
+.who-pick button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--on-sun)}
+.who-pick button:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+main#content{display:flex;flex-direction:column}
+main#content > :not([data-for]){order:99}
+.toc a{order:0}
+.figcap{grid-column:2;font-size:13.5px !important;color:var(--dim) !important;margin-top:4px}
+.figcap i{font-family:var(--display);color:var(--sun)}

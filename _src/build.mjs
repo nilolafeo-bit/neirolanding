@@ -74,7 +74,12 @@ ${base ? `<link rel="canonical" href="${base}${pathName}">` : ''}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
+${base ? `<meta property="og:image" content="${base}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">` : ''}
 <meta name="theme-color" content="#09090b">
+${Object.entries(site.verification || {}).map(([k, v]) => `<meta name="${esc(k)}" content="${esc(v)}">`).join(' ')}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,6 +107,15 @@ ${body}
 `;
 }
 
+/* подписи к фигурам фона (порядок как в site.js) */
+const FIGS = [
+  'кардиоида. Соедините на окружности каждую точку k с точкой 2k, и нити сами сложатся в сердце.',
+  'нефроида. То же правило, но умножаем на 3. Такую кривую видно на дне чашки, когда на неё светит солнце.',
+  'звезда из парабол. Отрезки, у которых сумма отрезков на осях постоянна, огибают параболу, как в нитяной графике.',
+  'эпициклоида с тремя остриями: умножаем на 4. Её рисует точка колеса, катящегося снаружи по другому колесу.',
+  'фигура Лиссажу: путь точки, которая колеблется по двум осям с частотами 3 и 2.',
+];
+
 /* ---------- главная ---------- */
 const offers = (data.offers || []).filter(o => SHOW_TEST || !o.test);
 let n = 0;
@@ -119,14 +133,14 @@ const sectionsHtml = data.sections.map((s, i) => {
     </ul>` : `<p class="soon">Подбираем предложения для этого раздела. Пока можно прочитать заметку ниже.</p>`;
   const note = s.note ? `<aside class="note"><span class="label">Замечание.</span><h3>${esc(s.note.title)}</h3><ol>${s.note.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol></aside>` : '';
   return `
-  <section class="sec" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-h">
-    <div class="sec-head"><span class="para" aria-hidden="true">§${i + 1}</span><h2 id="${esc(s.id)}-h">${esc(s.title)}</h2><p>${esc(s.lede)}</p></div>
+  <section class="sec" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-h" data-for="${esc((s.for||[]).join(' '))}" data-fig="${Number(s.figure ?? 0)}">
+    <div class="sec-head"><span class="para" aria-hidden="true">§${i + 1}</span><h2 id="${esc(s.id)}-h">${esc(s.title)}</h2><p>${esc(s.lede)}</p>${FIGS[s.figure] ? `<p class="figcap"><i>На фоне:</i> ${FIGS[s.figure]}</p>` : ''}</div>
     ${list}
     ${note}
   </section>`;
 }).join('');
 
-const toc = data.sections.map((s, i) => `<a href="#${esc(s.id)}"><i>§${i + 1}</i>${esc(s.title)}</a>`).join('');
+const toc = data.sections.map((s, i) => `<a href="#${esc(s.id)}" data-for="${esc((s.for||[]).join(' '))}"><i>§${i + 1}</i>${esc(s.title)}</a>`).join('');
 const first = data.sections[0]?.id || 'catalog';
 
 const home = layout({
@@ -155,6 +169,17 @@ const home = layout({
     </ul>
   </section>
 
+  ${data.problem ? `<section class="problem" aria-labelledby="problem-h">
+    <h2 id="problem-h"><i>Задача недели.</i> ${esc(data.problem.title)}</h2>
+    <p>${esc(data.problem.text)}</p>
+    <details><summary>Показать ответ</summary><p>${esc(data.problem.answer)}</p></details>
+    ${data.problem.video ? `<a class="more" href="${esc(data.problem.video)}" target="_blank" rel="noopener">Разбор в видео</a>` : (site.youtube ? `<a class="more" href="${esc(site.youtube)}" target="_blank" rel="noopener">Больше задач на канале</a>` : '')}
+  </section>` : ''}
+
+  ${data.audiences?.length ? `<div class="who-pick" id="who-pick" hidden>
+    <span>Кто вы?</span>
+    ${data.audiences.map(a => `<button type="button" data-aud="${esc(a.id)}" aria-pressed="false">${esc(a.label)}</button>`).join('')}
+  </div>` : ''}
   <nav class="toc" id="toc" aria-label="Разделы">${toc}</nav>
   <main id="content">${sectionsHtml}
 

@@ -9,14 +9,17 @@
 <meta property="og:title" content="Эврика — книги, курсы и подготовка по математике, физике и информатике">
 <meta property="og:description" content="Книги, подготовка к ЕГЭ, ОГЭ и олимпиадам, курсы программирования и техника для учёбы. С короткими подсказками, как выбирать.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://neirolanding.ru/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#09090b">
-<meta name="mitgo-verification" content="c85e692e-1dfe-4657-92d7-087c60e8559d" />
+<meta name="mitgo-verification" content="c85e692e-1dfe-4657-92d7-087c60e8559d">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
-
 <script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=108781023','ym');ym(108781023,'init',{webvisor:true,clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
 <noscript><div><img src="https://mc.yandex.ru/watch/108781023" style="position:absolute;left:-9999px" alt=""></div></noscript>
 </head>
@@ -51,30 +54,41 @@
     </ul>
   </section>
 
-  <nav class="toc" id="toc" aria-label="Разделы"><a href="#books"><i>§1</i>Книги</a><a href="#exams"><i>§2</i>ЕГЭ и ОГЭ</a><a href="#olymp"><i>§3</i>Олимпиады</a><a href="#code"><i>§4</i>Программирование</a><a href="#gear"><i>§5</i>Техника и канцелярия</a></nav>
+  <section class="problem" aria-labelledby="problem-h">
+    <h2 id="problem-h"><i>Задача недели.</i> Шахматная доска без двух углов</h2>
+    <p>Из шахматной доски 8×8 вырезали две противоположные угловые клетки. Можно ли разрезать оставшиеся 62 клетки на доминошки размером 1×2?</p>
+    <details><summary>Показать ответ</summary><p>Нельзя. Противоположные угловые клетки одного цвета, поэтому осталось 32 клетки одного цвета и 30 другого. А каждая доминошка всегда закрывает одну белую и одну чёрную клетку, значит, доминошки могут закрыть только поровну клеток каждого цвета.</p></details>
+    <a class="more" href="https://www.youtube.com/@%D0%AD%D0%B2%D1%80%D0%B8%D0%BA%D0%B0%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%BA%D0%B8%D0%B8%D0%BE%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D1%8B" target="_blank" rel="noopener">Больше задач на канале</a>
+  </section>
+
+  <div class="who-pick" id="who-pick" hidden>
+    <span>Кто вы?</span>
+    <button type="button" data-aud="school" aria-pressed="false">Школьник</button><button type="button" data-aud="parent" aria-pressed="false">Родитель</button><button type="button" data-aud="student" aria-pressed="false">Студент</button>
+  </div>
+  <nav class="toc" id="toc" aria-label="Разделы"><a href="#books" data-for="school student parent"><i>§1</i>Книги</a><a href="#exams" data-for="school parent"><i>§2</i>ЕГЭ и ОГЭ</a><a href="#olymp" data-for="school"><i>§3</i>Олимпиады</a><a href="#code" data-for="school student"><i>§4</i>Программирование</a><a href="#gear" data-for="student parent"><i>§5</i>Техника и канцелярия</a></nav>
   <main id="content">
-  <section class="sec" id="books" aria-labelledby="books-h">
-    <div class="sec-head"><span class="para" aria-hidden="true">§1</span><h2 id="books-h">Книги</h2><p>От научпопа для вечернего чтения до задачников олимпиадного уровня.</p></div>
+  <section class="sec" id="books" aria-labelledby="books-h" data-for="school student parent" data-fig="0">
+    <div class="sec-head"><span class="para" aria-hidden="true">§1</span><h2 id="books-h">Книги</h2><p>От научпопа для вечернего чтения до задачников олимпиадного уровня.</p><p class="figcap"><i>На фоне:</i> кардиоида. Соедините на окружности каждую точку k с точкой 2k, и нити сами сложатся в сердце.</p></div>
     <p class="soon">Подбираем предложения для этого раздела. Пока можно прочитать заметку ниже.</p>
     <aside class="note"><span class="label">Замечание.</span><h3>Как выбрать первый задачник</h3><ol><li>Берите книгу, где у задач есть решения, а не только ответы.</li><li>Начинайте с уровня, на котором сами решаете примерно половину задач.</li><li>Одна книга, прочитанная до конца, полезнее пяти начатых.</li></ol></aside>
   </section>
-  <section class="sec" id="exams" aria-labelledby="exams-h">
-    <div class="sec-head"><span class="para" aria-hidden="true">§2</span><h2 id="exams-h">ЕГЭ и ОГЭ</h2><p>Онлайн-школы, курсы и пособия для подготовки к экзаменам по математике, физике и информатике.</p></div>
+  <section class="sec" id="exams" aria-labelledby="exams-h" data-for="school parent" data-fig="1">
+    <div class="sec-head"><span class="para" aria-hidden="true">§2</span><h2 id="exams-h">ЕГЭ и ОГЭ</h2><p>Онлайн-школы, курсы и пособия для подготовки к экзаменам по математике, физике и информатике.</p><p class="figcap"><i>На фоне:</i> нефроида. То же правило, но умножаем на 3. Такую кривую видно на дне чашки, когда на неё светит солнце.</p></div>
     <p class="soon">Подбираем предложения для этого раздела. Пока можно прочитать заметку ниже.</p>
     <aside class="note"><span class="label">Замечание.</span><h3>Перед тем как платить за курс</h3><ol><li>Пройдите бесплатный пробный урок, если он есть.</li><li>Проверьте, разбирают ли задачи второй части, а не только тесты.</li><li>Решите один вариант с сайта ФИПИ сами: станет понятно, с чем нужна помощь.</li></ol></aside>
   </section>
-  <section class="sec" id="olymp" aria-labelledby="olymp-h">
-    <div class="sec-head"><span class="para" aria-hidden="true">§3</span><h2 id="olymp-h">Олимпиады</h2><p>Кружки, сборники и курсы для тех, кому мало школьной программы.</p></div>
+  <section class="sec" id="olymp" aria-labelledby="olymp-h" data-for="school" data-fig="2">
+    <div class="sec-head"><span class="para" aria-hidden="true">§3</span><h2 id="olymp-h">Олимпиады</h2><p>Кружки, сборники и курсы для тех, кому мало школьной программы.</p><p class="figcap"><i>На фоне:</i> звезда из парабол. Отрезки, у которых сумма отрезков на осях постоянна, огибают параболу, как в нитяной графике.</p></div>
     <p class="soon">Подбираем предложения для этого раздела. Пока можно прочитать заметку ниже.</p>
     <aside class="note"><span class="label">Замечание.</span><h3>Как готовиться к олимпиадам</h3><ol><li>Решайте задачи прошлых лет: школьный и муниципальный этапы лежат в открытом доступе.</li><li>После каждой нерешённой задачи читайте разбор и через неделю решайте её снова.</li><li>Кружок или группа единомышленников помогают не бросить.</li></ol></aside>
   </section>
-  <section class="sec" id="code" aria-labelledby="code-h">
-    <div class="sec-head"><span class="para" aria-hidden="true">§4</span><h2 id="code-h">Программирование</h2><p>Курсы и книги для первых шагов в коде и для подготовки к олимпиадам по информатике.</p></div>
+  <section class="sec" id="code" aria-labelledby="code-h" data-for="school student" data-fig="4">
+    <div class="sec-head"><span class="para" aria-hidden="true">§4</span><h2 id="code-h">Программирование</h2><p>Курсы и книги для первых шагов в коде и для подготовки к олимпиадам по информатике.</p><p class="figcap"><i>На фоне:</i> фигура Лиссажу: путь точки, которая колеблется по двум осям с частотами 3 и 2.</p></div>
     <p class="soon">Подбираем предложения для этого раздела. Пока можно прочитать заметку ниже.</p>
     <aside class="note"><span class="label">Замечание.</span><h3>С чего начать</h3><ol><li>Python проще всего для первого языка: в нём меньше лишнего синтаксиса.</li><li>Решайте маленькие задачи каждый день, а не одну большую раз в неделю.</li><li>Олимпиадное программирование — это в первую очередь математика.</li></ol></aside>
   </section>
-  <section class="sec" id="gear" aria-labelledby="gear-h">
-    <div class="sec-head"><span class="para" aria-hidden="true">§5</span><h2 id="gear-h">Техника и канцелярия</h2><p>Калькуляторы, тетради, доски и всё, что помогает учиться и решать.</p></div>
+  <section class="sec" id="gear" aria-labelledby="gear-h" data-for="student parent" data-fig="3">
+    <div class="sec-head"><span class="para" aria-hidden="true">§5</span><h2 id="gear-h">Техника и канцелярия</h2><p>Калькуляторы, тетради, доски и всё, что помогает учиться и решать.</p><p class="figcap"><i>На фоне:</i> эпициклоида с тремя остриями: умножаем на 4. Её рисует точка колеса, катящегося снаружи по другому колесу.</p></div>
     <p class="soon">Подбираем предложения для этого раздела. Пока можно прочитать заметку ниже.</p>
     
   </section>

@@ -14,6 +14,32 @@ if(toc){
   document.querySelectorAll('main .sec[id]').forEach(el => io.observe(el));
 }
 
+// «Кто вы?»: подходящие разделы поднимаются наверх, выбор запоминается
+const pick = document.getElementById('who-pick');
+if(pick){
+  pick.hidden = false;
+  const secs = [...document.querySelectorAll('main .sec[data-for]')];
+  const tocLinks = toc ? [...toc.querySelectorAll('a')] : [];
+  const apply = aud => {
+    pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.aud === aud)));
+    const rank = el => aud && !(el.dataset.for || '').split(' ').includes(aud) ? 1 : 0;
+    secs.forEach((el,i) => el.style.order = rank(el)*50 + i);
+    tocLinks.forEach((a,i) => a.style.order = rank(a)*50 + i);
+    try{ aud ? localStorage.setItem('aud', aud) : localStorage.removeItem('aud'); }catch(e){}
+  };
+  pick.addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    apply(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.aud);
+  });
+  let saved = null; try{ saved = localStorage.getItem('aud'); }catch(e){}
+  if(saved && pick.querySelector(`[data-aud="${saved}"]`)) apply(saved);
+}
+
+// у каждого раздела своя фигура на фоне
+let secFig = null;
+const figIO = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) secFig = Number(e.target.dataset.fig); }), {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main .sec[data-fig]').forEach(el => figIO.observe(el));
+
 /* ---------- background: hero sculpture -> clear 2D string figures behind the list ---------- */
 const cv = document.getElementById('threads'), cx = cv.getContext('2d');
 const stage = document.getElementById('stage');
@@ -43,7 +69,7 @@ const timesTable = m => Array.from({length:L}, (_,k) => [...circ(k/L*TAU), ...ci
 const FIGS = [
   {name:'кардиоида',      lines: timesTable(2)},
   {name:'нефроида',       lines: timesTable(3)},
-  {name:'астроида',       lines: Array.from({length:L}, (_,k) => { const q = k%4, u = (Math.floor(k/4)+.5)/(L/4), sx = q&1?-1:1, sy = q&2?-1:1; return [0, sy*(1-u), sx*u, 0]; })},
+  {name:'звезда из парабол',       lines: Array.from({length:L}, (_,k) => { const q = k%4, u = (Math.floor(k/4)+.5)/(L/4), sx = q&1?-1:1, sy = q&2?-1:1; return [0, sy*(1-u), sx*u, 0]; })},
   {name:'эпициклоида',    lines: timesTable(4)},
   {name:'фигура Лиссажу', lines: Array.from({length:L}, (_,k) => { const t = k/L*TAU, P = s => [Math.sin(3*s)*.95, Math.sin(2*s)*.95]; return [...P(t), ...P(t+.42)]; })},
   {name:'четыре лепестка',lines: timesTable(5)},
@@ -78,9 +104,9 @@ function sculpture(X, Y, R, fade){
   if(fade < .01) return;
   cx.globalCompositeOperation = 'lighter'; cx.lineWidth = .7;
   const PR = Math.min(VW,VH)*0.2, count = Math.min(N, built);
-  const rings = [[0.35 + Math.sin(t*.002)*.2, t*.0016, 1], [1.25, -t*.0012 + 1.2, .55]];
+  const rings = [[0.35 + Math.sin(t*.002)*.2, t*.0016, 1], [1.25, -t*.0012 + 1.2, .55]].slice(0, quality > 1 ? 2 : 1);
   for(const [tilt, spin, alpha] of rings){
-    for(let j=0;j<count;j++){
+    for(let j=0;j<count;j+=(quality > 1 ? 1 : 2)){
       const a1 = j/N*TAU, a2 = (j*n % N)/N*TAU;
       const [x1,y1,p1] = proj(a1,R,tilt,spin,X,Y), [x2,y2,p2] = proj(a2,R,tilt,spin,X,Y);
       cx.strokeStyle = col(j/N); cx.globalAlpha = fade*alpha*.5*((p1+p2)/2)**3;
@@ -103,24 +129,39 @@ function figure(X, Y, R, fade){
 }
 
 const hud = document.querySelector('.hud') || {set innerHTML(v){}};
-function frame(){
-  if(!reduce) t++;
-  const sy = scrollY, r = stage ? stage.getBoundingClientRect() : {left:0,top:-9999,width:0,height:0};
+
+// экономия: фон перерисовывается, только когда что-то меняется; на слабых устройствах упрощается
+let lastSy = -1, lastFig = -1, quality = 2, slowFrames = 0, prevTs = 0, frames = 0;
+function converged(){ const tg = FIGS[figIdx].lines; for(let i=0;i<L;i+=7) for(let j=0;j<4;j++) if(Math.abs(tg[i][j]-cur[i][j]) > .002) return false; return true; }
+
+function frame(ts){
+  const sy = scrollY, r = stage ? stage.getBoundingClientRect() : {left:0,top:-9999,width:0,height:0,bottom:-9999};
   const k = stage ? smooth(clamp(sy / (r.height*0.9), 0, 1)) : 1;   // 0 = hero, 1 = catalogue
-  n += ([2,3,4,5][Math.floor(t/240) % 4] - n) * 0.02;
-  // one figure per screen of scrolling; it melts into the next one
-  figIdx = Math.max(0, Math.floor((sy - r.height*0.6) / (VH*0.55))) % FIGS.length;
+  if(secFig !== null && k >= 1) figIdx = secFig;
+  else figIdx = Math.max(0, Math.floor((sy - r.height*0.6) / (VH*0.55))) % FIGS.length;
   if(stage && sy < r.height*0.6) figIdx = 0;
   ptr.x += (ptr.tx - ptr.x)*0.18; ptr.y += (ptr.ty - ptr.y)*0.18;
   ptr.power += (ptr.target - ptr.power)*0.08;
 
+  const still = k >= 1 && sy === lastSy && figIdx === lastFig && ptr.power < .01 && built >= N && converged();
+  lastSy = sy; lastFig = figIdx;
+  if(still && !reduce){ prevTs = 0; requestAnimationFrame(frame); return; }
+
+  // замер скорости: если кадры долгие, упрощаем картинку, а затем совсем останавливаем анимацию
+  if(prevTs && ts){ const dt = ts - prevTs; frames++; if(dt > 34) slowFrames++;
+    if(frames >= 90){ if(slowFrames > 45 && quality > 0) quality--; frames = slowFrames = 0; } }
+  prevTs = ts || 0;
+
+  if(!reduce && quality > 0) t++;
+  n += ([2,3,4,5][Math.floor(t/240) % 4] - n) * 0.02;
   cx.globalAlpha = 1; cx.clearRect(0,0,VW,VH);
   const X = r.left + r.width/2, Y = r.top + r.height/2;
-  const glow = cx.createRadialGradient(X,Y,0,X,Y,r.width*.45);
-  glow.addColorStop(0,`rgba(247,214,90,${.2*(1-k)})`); glow.addColorStop(1,'rgba(247,214,90,0)');
-  cx.fillStyle = glow; cx.fillRect(0,0,VW,VH);
-
-  sculpture(X, Y, r.width*.40, 1-k);
+  if(k < 1){
+    const glow = cx.createRadialGradient(X,Y,0,X,Y,r.width*.45);
+    glow.addColorStop(0,`rgba(247,214,90,${.2*(1-k)})`); glow.addColorStop(1,'rgba(247,214,90,0)');
+    cx.fillStyle = glow; cx.fillRect(0,0,VW,VH);
+    sculpture(X, Y, r.width*.40, 1-k);
+  }
   figure(VW/2, VH/2, Math.min(VW*.62, VH*.42), k);
   cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
   if(built < N) built += reduce ? N : 12;
@@ -128,8 +169,10 @@ function frame(){
   hud.innerHTML = k < .5
     ? `k → k·<b>${n.toFixed(2)}</b> mod 200`
     : `фон · <b>${FIGS[figIdx].name}</b> · ${L} нитей`;
-  if(!reduce) requestAnimationFrame(frame);
+  if(reduce || quality === 0) return;            // статичный режим: рисуем только по прокрутке
+  requestAnimationFrame(frame);
 }
-frame();
-if(reduce) addEventListener('scroll', () => requestAnimationFrame(frame), {passive:true});
-
+frame(0);
+const redraw = () => { if(reduce || quality === 0) requestAnimationFrame(t2 => { for(let i=0;i<(reduce?1:40);i++) frame(t2); }); };
+addEventListener('scroll', redraw, {passive:true});
+addEventListener('resize', redraw);
