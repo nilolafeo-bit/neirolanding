@@ -78,7 +78,7 @@ ${base ? `<link rel="canonical" href="${base}${pathName}">` : ''}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Commissioner:wght@400;500;600&family=PT+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">${metrika}
 </head>
 <body>
@@ -113,11 +113,11 @@ const sectionsHtml = data.sections.map((s, i) => {
         <h3>${esc(o.title)}${o.test ? ' <span class="test">ТЕСТ</span>' : ''}</h3>
         ${o.text ? `<p>${esc(o.text)}</p>` : ''}
         ${o.tags?.length ? `<ul class="tags">${o.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-        <a class="go" href="${esc(withErid(o.url, o.erid))}" target="_blank" rel="sponsored noopener noreferrer">На сайт <span aria-hidden="true">→</span></a>
+        <a class="go" href="${esc(withErid(o.url, o.erid))}" target="_blank" rel="sponsored noopener noreferrer">На сайт <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="ad"><b>Реклама</b> · ${esc(o.advertiser)} · ИНН ${esc(o.inn)} · erid: ${esc(o.erid)}</div>
       </li>`; }).join('')}
     </ul>` : `<p class="soon">Подбираем предложения для этого раздела. Пока можно прочитать заметку ниже.</p>`;
-  const note = s.note ? `<aside class="note"><div class="label">Заметка на полях</div><h3>${esc(s.note.title)}</h3><ol>${s.note.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol></aside>` : '';
+  const note = s.note ? `<aside class="note"><span class="label">Замечание.</span><h3>${esc(s.note.title)}</h3><ol>${s.note.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol></aside>` : '';
   return `
   <section class="sec" id="${esc(s.id)}" aria-labelledby="${esc(s.id)}-h">
     <div class="sec-head"><span class="para" aria-hidden="true">§${i + 1}</span><h2 id="${esc(s.id)}-h">${esc(s.title)}</h2><p>${esc(s.lede)}</p></div>
@@ -136,19 +136,12 @@ const home = layout({
   body: `
   <section class="hero">
     <div class="stage" id="stage">
-      <svg class="bulb" viewBox="0 0 100 130" aria-hidden="true">
-        <circle cx="50" cy="45" r="38" fill="#f7d65a"/>
-        <rect x="34" y="84" width="32" height="10" rx="3" fill="#9c9a94"/><rect x="34" y="96" width="32" height="10" rx="3" fill="#7d7b76"/><rect x="38" y="108" width="24" height="9" rx="4" fill="#5f5d59"/>
-        <circle cx="38" cy="38" r="8" fill="#fff"/><circle cx="62" cy="38" r="8" fill="#fff"/><circle cx="39" cy="39" r="4.4" fill="#111"/><circle cx="61" cy="39" r="4.4" fill="#111"/>
-        <path d="M35 56q15 14 30 0" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
-      </svg>
       <div class="hint" aria-hidden="true">коснись нитей · листай вниз</div>
     </div>
     <div class="hero-text">
-      <div class="kicker">Математика · физика · информатика</div>
-      <h1>Всё <em>полезное</em> для тех, кто учит точные науки</h1>
+      <h1>Всё <em>полезное</em> для тех, кто учит математику, физику и&nbsp;информатику</h1>
       <p class="lede">Книги, подготовка к ЕГЭ, ОГЭ и олимпиадам, курсы программирования и техника для учёбы. С короткими подсказками, как выбирать.</p>
-      <a class="cta" href="#${esc(first)}">Смотреть подборку <span aria-hidden="true">↓</span></a>
+      <a class="cta" href="#${esc(first)}">Смотреть подборку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
   </section>
 
@@ -186,7 +179,7 @@ const home = layout({
 /* ---------- служебные страницы ---------- */
 const contactLine = site.email ? `<a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : (site.telegram ? `<a href="${esc(site.telegram)}">Telegram</a>` : 'через страницу <a href="/contacts/">контактов</a>');
 const docPage = (pathName, title, description, inner) => layout({ title: `${title} — ${site.name}`, description, pathName,
-  body: `<main id="content"><article class="doc">${inner}</article><a class="back" href="/">← На главную</a></main>` });
+  body: `<main id="content"><article class="doc">${inner}</article><a class="back" href="/">На главную</a></main>` });
 
 const reklama = docPage('/reklama/', 'О рекламе', 'Кто размещает рекламу на сайте, как она маркируется и куда писать с вопросами.', `
   <h1>О рекламе</h1>
