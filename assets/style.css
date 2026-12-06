@@ -167,3 +167,16 @@ main#content > :not([data-for]){order:99}
 .toc a{order:0}
 .figcap{grid-column:2;font-size:13.5px !important;color:var(--dim) !important;margin-top:4px}
 .figcap i{font-family:var(--display);color:var(--sun)}
+
+/* ---------- бесплатные материалы (data/materials.json) ---------- */
+.materials{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 20px;display:grid;gap:14px;margin-bottom:28px}
+.materials h2{font:700 24px/1.2 var(--display)}
+.materials h2 i{font-weight:400;color:var(--sun)}
+.materials > p{color:var(--soft);max-width:64ch}
+.materials ul{list-style:none;display:grid;gap:12px}
+.materials a{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(9,9,11,.6);transition:border-color .15s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.materials a:hover{border-color:var(--sun);transform:translateY(-1px)}
+.materials b{font:700 19px/1.25 var(--display)}
+.materials span{color:var(--soft);font-size:15px}
+.materials em{font-style:normal;font-size:13px;color:var(--sun)}
+@media (min-width:760px){.materials{padding:32px}.materials h2{font-size:30px}.materials ul{grid-template-columns:repeat(3,1fr)}}

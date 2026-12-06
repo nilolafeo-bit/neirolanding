@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 задач на вечер для взрослой головы</title>
+<meta name="description" content="Двадцать задач без школьной программы: логика, физика на пальцах, вероятности. Три уровня сложности, ответы с разбором на отдельных страницах. Бесплатный PDF.">
+<link rel="canonical" href="https://neirolanding.ru/materials/20-zadach/">
+<meta property="og:title" content="20 задач на вечер для взрослой головы">
+<meta property="og:description" content="Логика, физика на пальцах, вероятности. Ответы с разбором. Бесплатный PDF.">
+<meta property="og:image" content="https://neirolanding.ru/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/materials/print.css">
+<style>
+  .tasks{display:flex;flex-direction:column;flex:1;justify-content:space-between}
+  .task{display:grid;grid-template-columns:13mm 1fr;gap:0 4mm;padding:4mm 0;border-bottom:.6pt solid var(--rule)}
+  .task:last-child{border-bottom:0}
+  .task .no{font:700 24pt/1 var(--display);color:var(--ochre)}
+  .task h3{font:700 13pt/1.2 var(--display);margin-bottom:1.2mm;display:flex;gap:3mm;align-items:baseline}
+  .task h3 .lv{font:600 8.5pt var(--text);color:var(--ochre);letter-spacing:.1em}
+  .task p{font-size:11pt;line-height:1.5;margin:0}
+  .task .room{height:16mm;margin-top:2mm;background:repeating-linear-gradient(transparent 0 7.6mm,var(--rule) 7.6mm 8mm)}
+  .ans{display:flex;flex-direction:column;flex:1;justify-content:space-between}
+  .an{display:grid;grid-template-columns:11mm 1fr;gap:0 3mm;padding:2.8mm 0;border-bottom:.5pt dashed var(--rule)}
+  .an:last-child{border-bottom:0}
+  .an .no{font:700 16pt/1 var(--display);color:var(--ochre)}
+  .an b.res{display:inline-block;background:var(--sun-soft);border-radius:1mm;padding:0 1.4mm;margin-right:1.4mm;font-weight:600}
+  .an p{font-size:10.2pt;line-height:1.5;margin:0}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:5mm 0}
+  .levels .box .lv{font:700 16pt var(--display);color:var(--ochre)}
+  .score td{height:11mm}
+  table{width:100%;border-collapse:collapse;font-size:10pt}
+  th{text-align:left;font:600 8pt var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom:.8pt solid var(--ink);padding:1.6mm 2mm}
+  td{border-bottom:.5pt solid var(--rule);padding:2mm}
+</style>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=108781023','ym');ym(108781023,'init',{clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+</head>
+<body>
+<div class="bar">
+  <a href="/#materials">← Эврика</a>
+  <span class="tip">В окне печати выберите «Сохранить как PDF»</span>
+  <button type="button" data-print>Сохранить в PDF</button>
+</div>
+
+<!-- 1. Обложка -->
+<section class="sheet cover">
+  <svg class="art" data-mult="4" data-n="210" data-cx="140" data-cy="100" data-r="84"></svg>
+  <div class="in">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="12" fill="#f7d65a"/><rect x="15" y="27" width="10" height="9" rx="2" fill="#bdbab2"/><circle cx="16" cy="14" r="2.4" fill="#111"/><circle cx="24" cy="14" r="2.4" fill="#111"/><path d="M15 19q5 5 10 0" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Эврика</div>
+    <h1>20 задач<br><em>на вечер</em></h1>
+    <p class="lede">Для взрослой головы, без школьной программы. Логика, физика на пальцах и вероятности, в которых интуиция врёт. Ответы с разбором в конце.</p>
+    <div class="meta"><span>три уровня</span><span>ответы отдельно</span><span>можно решать с ребёнком</span></div>
+    <div class="foot"><span>Бесплатный материал · можно печатать и пересылать</span><b>neirolanding.ru</b></div>
+  </div>
+</section>
+
+<!-- 2. Как решать -->
+<section class="sheet">
+  <p class="kicker">Перед началом</p>
+  <h2>Правила <i>простые</i></h2>
+  <p class="lede">Задачи подобраны так, чтобы для решения хватало здравого смысла, листа бумаги и иногда калькулятора. Формулы из школы почти не нужны. Нужно подумать.</p>
+  <div class="levels">
+    <div class="box"><div class="lv">★</div><h3>Разминка</h3><p class="small" style="margin:0">Решается за пару минут. Но в половине из них есть ловушка для быстрого ответа.</p></div>
+    <div class="box"><div class="lv">★★</div><h3>Подумать</h3><p class="small" style="margin:0">Нужна идея. Порисуйте, переберите варианты, не спешите с ответом.</p></div>
+    <div class="box"><div class="lv">★★★</div><h3>Олимпиадные</h3><p class="small" style="margin:0">Классика кружков. Решение короткое, найти его трудно. Это нормально.</p></div>
+  </div>
+  <div class="step"><span class="n">1</span><div><h3>Не открывайте ответ хотя бы десять минут</h3><p class="small">Самое полезное случается как раз тогда, когда вы застряли и ищете другой путь.</p></div></div>
+  <div class="step"><span class="n">2</span><div><h3>Рисуйте</h3><p class="small">Половина задач решается картинкой: столб и улитка, стол и монеты, стрелки часов.</p></div></div>
+  <div class="step"><span class="n">3</span><div><h3>Решайте вдвоём</h3><p class="small">С ребёнком, другом, коллегой. Объяснить решение вслух — лучший способ проверить, что вы его поняли.</p></div></div>
+  <div class="step"><span class="n">4</span><div><h3>Ответ сошёлся? Прочитайте разбор всё равно</h3><p class="small">Иногда верный ответ получен неверным путём, а в разборе есть способ короче.</p></div></div>
+  <h3 style="margin-top:3mm">Счёт</h3>
+  <table class="score">
+    <thead><tr><th>Кто решал</th><th style="width:26mm">★ из 6</th><th style="width:26mm">★★ из 11</th><th style="width:26mm">★★★ из 3</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <div class="foot"><span>20 задач на вечер · стр. 2</span><b>Эврика</b></div>
+</section>
+
+<!-- 3. Задачи 1–5 -->
+<section class="sheet">
+  <p class="kicker">Задачи 1–5 · разминка</p>
+  <div class="tasks">
+    <div class="task"><span class="no">1</span><div><h3>Кирпич <span class="lv">★</span></h3><p>Кирпич весит килограмм и ещё полкирпича. Сколько весит кирпич?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">2</span><div><h3>Улитка на столбе <span class="lv">★</span></h3><p>Столб высотой 10 метров. Днём улитка поднимается на 3 метра, ночью сползает на 2. На какой день она доберётся до верхушки?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">3</span><div><h3>Задача маленького Гаусса <span class="lv">★</span></h3><p>Чему равна сумма всех чисел от 1 до 100? Посчитать надо за минуту и без калькулятора.</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">4</span><div><h3>Стрелки <span class="lv">★</span></h3><p>Какой угол между часовой и минутной стрелкой, когда часы показывают 3:15? Ответ «ноль» неверный.</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">5</span><div><h3>Велосипедист <span class="lv">★</span></h3><p>Туда велосипедист ехал со скоростью 20 км/ч, обратно той же дорогой 30 км/ч. Какая у него средняя скорость за всю поездку?</p><div class="room"></div></div></div>
+  </div>
+  <div class="foot"><span>20 задач на вечер · стр. 3</span><b>Эврика</b></div>
+</section>
+
+<!-- 4. Задачи 6–10 -->
+<section class="sheet">
+  <p class="kicker">Задачи 6–10 · разминка и подумать</p>
+  <div class="tasks">
+    <div class="task"><span class="no">6</span><div><h3>Два кувшина <span class="lv">★</span></h3><p>Есть кувшины на 3 и на 5 литров, без делений, и сколько угодно воды. Как отмерить ровно 4 литра?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">7</span><div><h3>Три выключателя <span class="lv">★★</span></h3><p>В коридоре три выключателя, один из них зажигает лампу накаливания в закрытой комнате. Выключатели можно щёлкать сколько угодно, но в комнату можно зайти только один раз. Как узнать, какой выключатель от лампы?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">8</span><div><h3>Фальшивая монета <span class="lv">★★</span></h3><p>Девять одинаковых на вид монет, одна фальшивая и легче остальных. Есть чашечные весы без гирь. Как найти фальшивку за два взвешивания?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">9</span><div><h3>Верёвка вокруг Земли <span class="lv">★★</span></h3><p>Верёвку туго обтянули вокруг экватора. Потом удлинили её на один метр и приподняли над землёй равномерно по всей длине. Пролезет ли под ней кошка?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">10</span><div><h3>Арбузы <span class="lv">★★</span></h3><p>На складе лежит 100 кг арбузов, в них 99% воды. Арбузы немного подсохли, и воды в них стало 98%. Сколько теперь весят арбузы?</p><div class="room"></div></div></div>
+  </div>
+  <div class="foot"><span>20 задач на вечер · стр. 4</span><b>Эврика</b></div>
+</section>
+
+<!-- 5. Задачи 11–15 -->
+<section class="sheet">
+  <p class="kicker">Задачи 11–15 · подумать</p>
+  <div class="tasks">
+    <div class="task"><span class="no">11</span><div><h3>Муха между поездами <span class="lv">★★</span></h3><p>Два поезда едут навстречу друг другу по одному пути, каждый со скоростью 50 км/ч, между ними 100 км. Муха со скоростью 75 км/ч летает от одного поезда к другому и обратно, пока они не встретятся. Какое расстояние она пролетит?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">12</span><div><h3>Лист до Луны <span class="lv">★★</span></h3><p>Лист бумаги толщиной 0,1 мм мысленно сложили пополам 42 раза. Какой толщины получится стопка? Сначала угадайте, потом посчитайте.</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">13</span><div><h3>Нули в конце <span class="lv">★★</span></h3><p>Сколькими нулями оканчивается произведение всех чисел от 1 до 100 (число 100!)?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">14</span><div><h3>Три двери <span class="lv">★★</span></h3><p>За одной из трёх дверей машина, за двумя козы. Вы выбрали дверь № 1. Ведущий, который знает, где машина, открывает дверь № 3, там коза, и предлагает поменять выбор на дверь № 2. Стоит ли менять?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">15</span><div><h3>Дни рождения <span class="lv">★★</span></h3><p>Сколько людей нужно собрать в комнате, чтобы с вероятностью больше половины у каких-то двоих совпал день рождения? Сначала назовите число наугад.</p><div class="room"></div></div></div>
+  </div>
+  <div class="foot"><span>20 задач на вечер · стр. 5</span><b>Эврика</b></div>
+</section>
+
+<!-- 6. Задачи 16–20 -->
+<section class="sheet">
+  <p class="kicker">Задачи 16–20 · подумать и олимпиадные</p>
+  <div class="tasks">
+    <div class="task"><span class="no">16</span><div><h3>Если Солнце погаснет <span class="lv">★★</span></h3><p>Допустим, Солнце мгновенно погасло. Через сколько времени на Земле станет темно? До Солнца около 150 млн км.</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">17</span><div><h3>Спички и измерения <span class="lv">★★</span></h3><p>Случился катаклизм, и число измерений пространства изменилось. У вас коробок одинаковых спичек. Как с их помощью узнать, сколько теперь измерений? Задачу придумал математик Андрей Коняев.</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">18</span><div><h3>Доска без двух углов <span class="lv">★★★</span></h3><p>Из шахматной доски 8×8 вырезали две противоположные угловые клетки. Можно ли разрезать оставшиеся 62 клетки на доминошки размером 1×2?</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">19</span><div><h3>Рукопожатия <span class="lv">★★★</span></h3><p>На встрече люди пожимали друг другу руки, кто сколько хотел. Докажите, что людей, которые пожали руку нечётное число раз, обязательно чётное количество.</p><div class="room"></div></div></div>
+    <div class="task"><span class="no">20</span><div><h3>Монеты на столе <span class="lv">★★★</span></h3><p>Двое по очереди кладут одинаковые монеты на круглый стол так, чтобы монеты не налезали друг на друга. Кто не может положить монету, проиграл. Кто выигрывает при правильной игре и как?</p><div class="room"></div></div></div>
+  </div>
+  <div class="foot"><span>20 задач на вечер · стр. 6</span><b>Эврика</b></div>
+</section>
+
+<!-- 7. Ответы 1–7 -->
+<section class="sheet">
+  <p class="kicker">Ответы и разборы</p>
+  <h2>1–7 <i>не подглядывайте</i></h2>
+  <div class="ans">
+    <div class="an"><span class="no">1</span><p><b class="res">2 кг</b>Полкирпича весят ровно столько, сколько «килограмм» в условии: кирпич = 1 кг + полкирпича, значит, полкирпича = 1 кг, а весь кирпич 2 кг. Быстрый ответ «полтора» неверный.</p></div>
+    <div class="an"><span class="no">2</span><p><b class="res">На 8-й день</b>За сутки улитка поднимается на 1 м. К концу седьмых суток она на высоте 7 м. Днём восьмого дня поднимается ещё на 3 м и оказывается наверху, сползать уже не придётся. Ответ «на 10-й день» забывает про последний рывок.</p></div>
+    <div class="an"><span class="no">3</span><p><b class="res">5050</b>Сложите первое с последним: 1 + 100 = 101. Второе с предпоследним: 2 + 99 = 101. Таких пар 50, итого 50 × 101 = 5050. По легенде, так решил задачу девятилетний Карл Гаусс.</p></div>
+    <div class="an"><span class="no">4</span><p><b class="res">7,5°</b>Минутная стрелка стоит ровно на тройке. А часовая за 15 минут ушла от тройки на четверть часового деления. Одно деление между цифрами — 30°, четверть от него — 7,5°.</p></div>
+    <div class="an"><span class="no">5</span><p><b class="res">24 км/ч</b>Не 25. Пусть дорога 60 км: туда 3 часа, обратно 2 часа. Всего 120 км за 5 часов, это 24 км/ч. С меньшей скоростью велосипедист ехал дольше, поэтому она весит больше.</p></div>
+    <div class="an"><span class="no">6</span><p><b class="res">Так</b>Наполните пятилитровый, перелейте из него в трёхлитровый — в большом останется 2 л. Вылейте маленький и перелейте в него эти 2 л. Снова наполните большой и долейте маленький доверху: уйдёт 1 л, в большом останется ровно 4.</p></div>
+    <div class="an"><span class="no">7</span><p><b class="res">Тепло</b>Включите первый выключатель на 10 минут, выключите, включите второй и сразу идите в комнату. Горит — это второй. Не горит, но лампа тёплая — первый. Холодная — третий. Задача про лампу накаливания: светодиодная почти не греется.</p></div>
+  </div>
+  <div class="foot"><span>20 задач на вечер · стр. 7</span><b>Эврика</b></div>
+</section>
+
+<!-- 8. Ответы 8–14 -->
+<section class="sheet">
+  <h2>8–14</h2>
+  <div class="ans">
+    <div class="an"><span class="no">8</span><p><b class="res">3 + 3 + 3</b>Разложите монеты на три кучки по три. Положите две кучки на весы. Одна чашка поднялась — фальшивка в ней. Равновесие — фальшивка в третьей кучке. Из найденной тройки взвесьте две монеты: лёгкая и есть фальшивая, а при равновесии — третья.</p></div>
+    <div class="an"><span class="no">9</span><p><b class="res">Пролезет</b>Длина окружности 2πR. Если она выросла на 1 м, радиус вырос на 1/(2π) м, это около 16 см. Самое удивительное: ответ не зависит от размера Земли. С мячиком было бы те же 16 см.</p></div>
+    <div class="an"><span class="no">10</span><p><b class="res">50 кг</b>Сухого вещества было 1% от 100 кг, то есть 1 кг, и оно никуда не делось. Теперь этот килограмм — 2% от всего веса. Значит, весь вес 50 кг. Испарилась половина, хотя проценты изменились всего на один.</p></div>
+    <div class="an"><span class="no">11</span><p><b class="res">75 км</b>Не надо складывать бесконечные отрезки полёта. Поезда сближаются со скоростью 100 км/ч и встретятся через час. Всё это время муха летит со скоростью 75 км/ч, значит, пролетит 75 км.</p></div>
+    <div class="an"><span class="no">12</span><p><b class="res">≈ 440 тыс. км</b>Каждое сложение удваивает толщину: 0,1 мм × 2⁴². Число 2⁴² — это примерно 4,4 триллиона. Получается около 440 000 км, это дальше, чем до Луны (в среднем около 384 000 км). Сложить так настоящий лист не выйдет: обычный лист уже после семи-восьми сгибов почти не гнётся.</p></div>
+    <div class="an"><span class="no">13</span><p><b class="res">24</b>Каждый ноль в конце — это множитель 10 = 2 × 5. Двоек в произведении много, считаем пятёрки. Чисел, кратных 5, от 1 до 100 двадцать. Числа 25, 50, 75 и 100 дают ещё по одной пятёрке. Итого 20 + 4 = 24.</p></div>
+    <div class="an"><span class="no">14</span><p><b class="res">Менять</b>Тот, кто меняет, выигрывает в 2 случаях из 3. Сначала вы угадали машину с вероятностью 1/3, и эта вероятность не меняется. Оставшиеся 2/3 после подсказки ведущего «собираются» на одной двери. Представьте сто дверей, где ведущий открыл 98 с козами: менять уже очевидно.</p></div>
+  </div>
+  <div class="foot"><span>20 задач на вечер · стр. 8</span><b>Эврика</b></div>
+</section>
+
+<!-- 9. Ответы 15–20 -->
+<section class="sheet">
+  <h2>15–20</h2>
+  <div class="ans">
+    <div class="an"><span class="no">15</span><p><b class="res">23 человека</b>Обычно называют 183, половину года. Но сравнивать надо не человека с датой, а каждого с каждым. У 23 человек 253 пары, и шанс, что хоть одна пара совпала, уже чуть больше 50%. При 57 людях он больше 99%. Считаем, что все дни года равновероятны, 29 февраля не учитываем.</p></div>
+    <div class="an"><span class="no">16</span><p><b class="res">≈ 8 минут</b>Свет летит около 300 000 км в секунду. 150 000 000 / 300 000 = 500 секунд, это 8 минут 20 секунд. Всё это время мы видим Солнце таким, каким оно было до того, как погасло.</p></div>
+    <div class="an"><span class="no">17</span><p><b class="res">Тетраэдр</b>Три спички складываются в треугольник: три точки на равном расстоянии. Добавьте ещё три, и выйдет пирамидка, тетраэдр: четыре точки, все на равном расстоянии друг от друга. В пространстве с d измерениями таких точек можно поставить не больше d + 1. Не собирается тетраэдр — измерений два. Удалось поставить пятую равноудалённую точку — измерений больше трёх.</p></div>
+    <div class="an"><span class="no">18</span><p><b class="res">Нельзя</b>Противоположные угловые клетки одного цвета. После вырезания осталось 32 клетки одного цвета и 30 другого. А любая доминошка закрывает ровно одну белую и одну чёрную клетку, значит, доминошки закрывают цвета поровну. Поровну не получится.</p></div>
+    <div class="an"><span class="no">19</span><p><b class="res">Чётность</b>Сложите, сколько раз каждый пожал руку. В каждом рукопожатии участвуют двое, значит, сумма равна удвоенному числу рукопожатий и потому чётная. В чётной сумме нечётных слагаемых может быть только чётное количество.</p></div>
+    <div class="an"><span class="no">20</span><p><b class="res">Первый</b>Первый кладёт монету точно в центр стола. Дальше на каждый ход соперника отвечает симметрично: кладёт монету в точку, противоположную относительно центра. Если соперник нашёл свободное место, симметричное тоже свободно. Значит, первый всегда сможет ответить, и без хода останется второй.</p></div>
+  </div>
+  <div class="box sun push" style="margin-top:4mm">
+    <h3>Понравилось?</h3>
+    <p class="small" style="margin:0">Каждую неделю на <b>neirolanding.ru</b> новая задача с ответом. Там же подборка задачников и кружков для тех, кому мало школьной программы, и для их родителей.</p>
+  </div>
+  <div class="foot"><span>20 задач на вечер · стр. 9 · версия декабря 2026</span><b>Эврика</b></div>
+</section>
+
+<script src="/materials/materials.js" defer></script>
+</body>
+</html>

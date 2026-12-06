@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Если сам всё забыл: как помочь ребёнку с математикой и физикой</title>
+<meta name="description" content="Шпаргалка для родителя: как за 20 минут найти пробел, провести пробник ОГЭ или ЕГЭ дома, главные формулы на две страницы и как помогать без ссор. Бесплатный PDF.">
+<link rel="canonical" href="https://neirolanding.ru/materials/roditelyu/">
+<meta property="og:title" content="Если сам всё забыл: как помочь ребёнку с математикой и физикой">
+<meta property="og:description" content="Шпаргалка для родителя: найти пробел, пробник дома, формулы, как помогать без ссор.">
+<meta property="og:image" content="https://neirolanding.ru/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/materials/print.css">
+<style>
+  html{font-size:11.6pt} .small{font-size:10pt} .lede{font-size:13pt} h2{font-size:22pt;margin-bottom:4mm}
+  .step{margin-bottom:5mm} .step h3{font-size:12pt}
+  table{width:100%;border-collapse:collapse;font-size:10.8pt;margin-bottom:4mm}
+  th{text-align:left;font:600 8pt var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);border-bottom:.8pt solid var(--ink);padding:1.6mm 2mm}
+  td{border-bottom:.5pt solid var(--rule);padding:3.4mm 2mm;vertical-align:top}
+  td.ans{color:var(--ochre);font-weight:600;white-space:nowrap}
+  .chain{display:flex;align-items:stretch;gap:0;margin:2mm 0 5mm}
+  .chain div{flex:1;background:#fff;border:.6pt solid var(--rule);padding:3.4mm 3mm;font-size:9.6pt;line-height:1.3;position:relative}
+  .chain div + div{border-left:0}
+  .chain div b{display:block;font:700 10.5pt var(--display);margin-bottom:.6mm}
+  .chain div:first-child{border-radius:2mm 0 0 2mm} .chain div:last-child{border-radius:0 2mm 2mm 0}
+  .arrow{font-size:9pt;color:var(--dim);margin:-3mm 0 5mm}
+  .f{display:grid;grid-template-columns:1fr 1fr;gap:4.4mm}
+  .f .box{padding:4.6mm 5mm;margin:0}
+  .f h3{font:700 11.5pt var(--display);margin-bottom:1.4mm;color:var(--ochre)}
+  .f p{font-size:10.6pt;margin-bottom:1.4mm;line-height:1.5}
+  .f code{font:500 10.5pt "Commissioner",sans-serif;background:var(--sun-soft);padding:0 1mm;border-radius:1mm;white-space:nowrap}
+  .lines td{height:12mm}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  .do li::marker{color:var(--ok)} .dont li::marker{color:var(--no)}
+</style>
+<script>(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=108781023','ym');ym(108781023,'init',{clickmap:true,accurateTrackBounce:true,trackLinks:true});</script>
+</head>
+<body>
+<div class="bar">
+  <a href="/#materials">← Эврика</a>
+  <span class="tip">В окне печати выберите «Сохранить как PDF»</span>
+  <button type="button" data-print>Сохранить в PDF</button>
+</div>
+
+<!-- 1. Обложка -->
+<section class="sheet cover">
+  <svg class="art" data-mult="3" data-n="210" data-cx="140" data-cy="100" data-r="84"></svg>
+  <div class="in">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16" r="12" fill="#f7d65a"/><rect x="15" y="27" width="10" height="9" rx="2" fill="#bdbab2"/><circle cx="16" cy="14" r="2.4" fill="#111"/><circle cx="24" cy="14" r="2.4" fill="#111"/><path d="M15 19q5 5 10 0" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Эврика</div>
+    <h1>Если сам<br><em>всё забыл</em></h1>
+    <p class="lede">Шпаргалка для родителя: как помочь ребёнку с математикой и физикой, когда школьная программа давно выветрилась.</p>
+    <div class="meta"><span>найти пробел за 20 минут</span><span>пробник дома</span><span>формулы на 2 страницы</span><span>без ссор</span></div>
+    <div class="foot"><span>Бесплатный материал · можно печатать и пересылать</span><b>neirolanding.ru</b></div>
+  </div>
+</section>
+
+<!-- 2. Найти пробел -->
+<section class="sheet">
+  <p class="kicker">Шаг 1 · 20 минут</p>
+  <h2>Сначала найдите, <i>где именно пробел</i></h2>
+  <p class="lede">«Он не понимает математику» почти никогда не правда целиком. Обычно не понята одна старая тема, а всё, что на ней стоит, рассыпается. Ваша задача не объяснить всё, а найти эту одну тему.</p>
+  <div style="margin-top:4mm">
+    <div class="step"><span class="n">1</span><div><h3>Возьмите задачу, которую он уже решил верно</h3><p class="small">Попросите объяснить решение вслух, как будто вы ничего не знаете. Где начинаются «ну тут так надо», там и пробел.</p></div></div>
+    <div class="step"><span class="n">2</span><div><h3>Найдите первую ошибку, а не последнюю</h3><p class="small">В неверном ответе ищите самое раннее место, где пошло не так. Часто это не новая тема, а дроби, знаки или перевод единиц.</p></div></div>
+    <div class="step"><span class="n">3</span><div><h3>Дайте мини-тест со следующей страницы</h3><p class="small">Девять коротких заданий по цепочке тем. Первое, на котором ребёнок застрял надолго, и есть ваша тема. Ответы в правом столбце.</p></div></div>
+    <div class="step"><span class="n">4</span><div><h3>Спросите учителя одним сообщением</h3><p class="small">«Какую тему вы бы подтянули в первую очередь?» Учитель видит его контрольные, вы нет. Два источника надёжнее одного.</p></div></div>
+    <div class="step"><span class="n">5</span><div><h3>Запишите тему и договоритесь о времени</h3><p class="small">Одна тема на две недели, 20–30 минут несколько раз в неделю. Коротко и часто лучше, чем три часа в воскресенье.</p></div></div>
+  </div>
+  <h3 style="margin-top:2mm">Цепочка: что на чём стоит</h3>
+  <div class="chain">
+    <div><b>Дроби</b>и действия с ними</div>
+    <div><b>Проценты</b>и пропорции</div>
+    <div><b>Уравнения</b>перенос, скобки, знаки</div>
+    <div><b>Функции</b>и графики</div>
+    <div><b>Задачи</b>ОГЭ и ЕГЭ</div>
+  </div>
+  <p class="arrow">Если «плывёт» тема справа, почти всегда дыра в одной из тем левее. В физике то же самое: единицы измерения → пропорции → формула → график.</p>
+  <div class="foot"><span>Если сам всё забыл · стр. 2</span><b>Эврика</b></div>
+</section>
+
+<!-- 3. Мини-тест -->
+<section class="sheet">
+  <p class="kicker">Шаг 1 · мини-тест</p>
+  <h2>Девять заданий <i>по цепочке</i></h2>
+  <p>Дайте по одному, без калькулятора, в этом порядке. Не подсказывайте. Отметьте первое, на котором ребёнок думает дольше пары минут или ошибается.</p>
+  <table>
+    <thead><tr><th style="width:9mm">№</th><th>Задание</th><th style="width:36mm">Тема</th><th style="width:24mm">Ответ</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Вычислите: 3/4 + 1/6</td><td>дроби</td><td class="ans">11/12</td></tr>
+      <tr><td>2</td><td>Сколько будет 15% от 240?</td><td>проценты</td><td class="ans">36</td></tr>
+      <tr><td>3</td><td>Цена 800 ₽ выросла на 25%. Какой стала цена?</td><td>проценты</td><td class="ans">1000 ₽</td></tr>
+      <tr><td>4</td><td>Решите: 3x − 7 = 2x + 5</td><td>уравнения</td><td class="ans">x = 12</td></tr>
+      <tr><td>5</td><td>Раскройте скобки: −2(x − 3)</td><td>знаки</td><td class="ans">−2x + 6</td></tr>
+      <tr><td>6</td><td>Через какие точки проходит y = 2x − 1 при x = 0 и x = 2?</td><td>функции</td><td class="ans">(0; −1), (2; 3)</td></tr>
+      <tr><td>7</td><td>Катеты 6 и 8. Найдите гипотенузу.</td><td>геометрия</td><td class="ans">10</td></tr>
+      <tr><td>8</td><td>Переведите 72 км/ч в метры в секунду.</td><td>физика: единицы</td><td class="ans">20 м/с</td></tr>
+      <tr><td>9</td><td>На тело массой 2 кг действует сила 6 Н. Какое у него ускорение?</td><td>физика: формула</td><td class="ans">3 м/с²</td></tr>
+    </tbody>
+  </table>
+  <div class="box sun">
+    <h3>Как читать результат</h3>
+    <p class="small" style="margin:0"><b>Застрял на 1–3:</b> начинать с дробей и процентов, даже если он в 11 классе. Это не стыдно, это экономит месяцы. <b>На 4–5:</b> уравнения и знаки, здесь теряют баллы почти все. <b>На 6–7:</b> графики и геометрия, лучше рисовать от руки. <b>На 8–9:</b> в физике чаще всего виноваты не формулы, а единицы: километры с метрами, часы с секундами.</p>
+  </div>
+  <p class="small muted push">Тест не оценка ребёнка, а карта для вас. Скажите ему это до начала.</p>
+  <div class="foot"><span>Если сам всё забыл · стр. 3</span><b>Эврика</b></div>
+</section>
+
+<!-- 4. Пробник дома -->
+<section class="sheet">
+  <p class="kicker">Шаг 2 · раз в месяц</p>
+  <h2>Пробник ОГЭ или ЕГЭ <i>дома</i></h2>
+  <p class="lede">Платить за пробник не обязательно. Варианты, на которых строится экзамен, бесплатно публикует ФИПИ, организация, которая и составляет задания.</p>
+  <div class="grid2" style="margin:4mm 0 5mm">
+    <div class="box"><h3>Демоверсия</h3><p class="small" style="margin:0">Сайт <b>fipi.ru</b> → раздел ОГЭ или ЕГЭ → «Демоверсии, спецификации, кодификаторы». Это образец варианта текущего года с ответами и критериями проверки. На первой странице написано, сколько длится экзамен.</p></div>
+    <div class="box"><h3>Открытый банк заданий</h3><p class="small" style="margin:0">Там же, на <b>fipi.ru</b>: тысячи заданий по каждой теме. Удобно, когда тема из шага 1 уже найдена и нужна тренировка именно на ней.</p></div>
+  </div>
+  <h3>Как провести</h3>
+  <ol class="list small">
+    <li>Распечатайте демоверсию. Ответы спрячьте у себя.</li>
+    <li>Время ровно такое, как в инструкции демоверсии. Телефон в другой комнате, справочные материалы только те, что разрешены на экзамене.</li>
+    <li>Проверьте по ответам и критериям в конце демоверсии. Задания с развёрнутым ответом сверяйте с критериями, а не «вроде похоже».</li>
+    <li>Разберите каждую ошибку вместе и отнесите к одному из трёх типов ниже.</li>
+  </ol>
+  <table class="lines">
+    <thead><tr><th style="width:26mm">Дата</th><th>Не знал тему</th><th>Знал, но ошибся</th><th>Не успел</th><th style="width:22mm">Баллы</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <div class="box sun">
+    <p class="small" style="margin:0"><b>Почему три столбца.</b> «Не знал» лечится темой. «Знал, но ошибся» лечится проверкой ответа и аккуратностью, часто это быстрые баллы. «Не успел» лечится порядком решения: сначала всё, что решается уверенно, потом остальное.</p>
+  </div>
+  <div class="foot"><span>Если сам всё забыл · стр. 4</span><b>Эврика</b></div>
+</section>
+
+<!-- 5. Формулы: математика -->
+<section class="sheet">
+  <p class="kicker">Шпаргалка · математика</p>
+  <h2>Чтобы <i>вспомнить за вечер</i></h2>
+  <div class="f">
+    <div class="box"><h3>Дроби</h3><p><code>a/b + c/d = (ad + bc) / bd</code></p><p>Делить на дробь = умножать на перевёрнутую: <code>a/b : c/d = ad / bc</code></p></div>
+    <div class="box"><h3>Проценты</h3><p>p% от x: <code>x · p / 100</code></p><p>Увеличить на p%: <code>x · (1 + p/100)</code></p><p>Уменьшить на p%: <code>x · (1 − p/100)</code></p></div>
+    <div class="box"><h3>Степени</h3><p><code>aᵐ · aⁿ = aᵐ⁺ⁿ</code> &nbsp; <code>(aᵐ)ⁿ = aᵐⁿ</code></p><p><code>a⁰ = 1</code> &nbsp; <code>a⁻ⁿ = 1 / aⁿ</code></p></div>
+    <div class="box"><h3>Сокращённое умножение</h3><p><code>(a + b)² = a² + 2ab + b²</code></p><p><code>(a − b)² = a² − 2ab + b²</code></p><p><code>a² − b² = (a − b)(a + b)</code></p></div>
+    <div class="box"><h3>Квадратное уравнение</h3><p><code>ax² + bx + c = 0</code></p><p><code>D = b² − 4ac</code>, &nbsp;<code>x = (−b ± √D) / 2a</code></p><p class="small muted">D &lt; 0: корней нет. D = 0: один корень.</p></div>
+    <div class="box"><h3>Прямая</h3><p><code>y = kx + b</code></p><p>k — наклон: на сколько растёт y, когда x растёт на 1. b — где прямая пересекает ось y.</p></div>
+    <div class="box"><h3>Геометрия</h3><p>Пифагор: <code>c² = a² + b²</code></p><p>Треугольник: <code>S = ½ · a · h</code></p><p>Круг: <code>S = πr²</code>, длина окружности <code>2πr</code></p></div>
+    <div class="box"><h3>Тригонометрия</h3><p>sin = противолежащий катет / гипотенуза, cos = прилежащий / гипотенуза, tg = sin / cos</p><p><code>sin²α + cos²α = 1</code></p></div>
+    <div class="box"><h3>Прогрессии</h3><p>Арифметическая: <code>aₙ = a₁ + (n − 1)d</code>, <code>Sₙ = (a₁ + aₙ) · n / 2</code></p><p>Геометрическая: <code>bₙ = b₁ · qⁿ⁻¹</code></p></div>
+    <div class="box"><h3>Вероятность и логарифм</h3><p>P = благоприятные исходы / все равновозможные</p><p><code>logₐb = c</code> значит <code>aᶜ = b</code></p></div>
+  </div>
+  <div class="foot"><span>Если сам всё забыл · стр. 5</span><b>Эврика</b></div>
+</section>
+
+<!-- 6. Формулы: физика -->
+<section class="sheet">
+  <p class="kicker">Шпаргалка · физика</p>
+  <h2>Главное <i>и единицы</i></h2>
+  <div class="f">
+    <div class="box"><h3>Движение</h3><p><code>v = s / t</code></p><p>С ускорением: <code>v = v₀ + at</code>, <code>s = v₀t + at²/2</code></p></div>
+    <div class="box"><h3>Силы</h3><p>Второй закон Ньютона: <code>F = ma</code></p><p>Сила тяжести: <code>F = mg</code>, g ≈ 9,8 м/с² (в задачах часто 10)</p></div>
+    <div class="box"><h3>Импульс и энергия</h3><p><code>p = mv</code> &nbsp; <code>Eк = mv²/2</code> &nbsp; <code>Eп = mgh</code></p><p>Работа <code>A = Fs</code>, мощность <code>N = A / t</code></p></div>
+    <div class="box"><h3>Вещество и давление</h3><p>Плотность <code>ρ = m / V</code>, давление <code>p = F / S</code></p><p>В жидкости <code>p = ρgh</code>, сила Архимеда <code>F = ρgV</code></p></div>
+    <div class="box"><h3>Тепло</h3><p>Нагрев <code>Q = cmΔt</code>, плавление <code>Q = λm</code>, сгорание <code>Q = qm</code></p><p class="small muted">Вода: c ≈ 4200 Дж/(кг·°C), ρ = 1000 кг/м³</p></div>
+    <div class="box"><h3>Электричество</h3><p>Закон Ома: <code>I = U / R</code></p><p>Мощность <code>P = UI</code>, тепло в проводнике <code>Q = I²Rt</code></p></div>
+    <div class="box"><h3>Волны и свет</h3><p><code>v = λν</code> (скорость = длина волны × частота)</p><p>Скорость света c ≈ 3·10⁸ м/с</p></div>
+    <div class="box"><h3>Линза</h3><p><code>1/F = 1/d + 1/f</code></p><p>Оптическая сила <code>D = 1/F</code>, в диоптриях, F в метрах</p></div>
+    <div class="box sun" style="grid-column:1 / -1">
+      <h3>Единицы: здесь теряют больше всего баллов</h3>
+      <p>км/ч → м/с: <b>разделить на 3,6</b> (72 км/ч = 20 м/с). Минуты и часы → в секунды. Граммы → в килограммы. Литр воды = 1 кг, 1 л = 0,001 м³.</p>
+      <p>Приставки: <b>к</b> = 10³, <b>М</b> = 10⁶, <b>Г</b> = 10⁹, <b>с</b> = 10⁻², <b>м</b> = 10⁻³, <b>мк</b> = 10⁻⁶, <b>н</b> = 10⁻⁹.</p>
+      <p style="margin:0">Правило: сначала всё перевести в СИ (метры, килограммы, секунды), потом подставлять в формулу. Проверка ответа: единицы в итоге должны получиться те, что спрашивают.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Если сам всё забыл · стр. 6</span><b>Эврика</b></div>
+</section>
+
+<!-- 7. Как помогать -->
+<section class="sheet">
+  <p class="kicker">Шаг 3 · каждый раз</p>
+  <h2>Как помогать <i>и не поссориться</i></h2>
+  <div class="two" style="margin-top:2mm">
+    <div>
+      <h3 style="color:var(--ok)">Работает</h3>
+      <ul class="list small do">
+        <li>Спрашивать «что тебе уже известно в этой задаче?», а не «что тут непонятного?».</li>
+        <li>Решать параллельно: вы на своём листе, он на своём. Потом сравнить.</li>
+        <li>Хвалить за ход мысли, а не только за ответ.</li>
+        <li>Признаваться: «я тоже не помню, давай найдём». Вы показываете, как учатся взрослые.</li>
+        <li>Заканчивать на задаче, которая получилась.</li>
+        <li>Делать короткие заходы: 20–30 минут и перерыв.</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--no)">Мешает</h3>
+      <ul class="list small dont">
+        <li>Решать за него, «чтобы быстрее».</li>
+        <li>«Это же элементарно» и «я в твои годы…».</li>
+        <li>Объяснять «по-своему», не глядя, как учит учитель: два разных способа путают.</li>
+        <li>Садиться заниматься, когда вы оба устали или злы.</li>
+        <li>Сравнивать с одноклассниками и братьями-сёстрами.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:3mm">
+    <div class="box">
+      <h3>Вопросы учителю</h3>
+      <ol class="list small" style="margin:0">
+        <li>Какую тему подтянуть первой?</li>
+        <li>Где он теряет баллы на контрольных?</li>
+        <li>Что можно решать дома сверх домашки?</li>
+        <li>Когда следующая контрольная и по какой теме?</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>Перед оплатой курса или репетитора</h3>
+      <ol class="list small" style="margin:0">
+        <li>Пройдите пробный урок, если он есть.</li>
+        <li>Проверьте, разбирают ли задания с развёрнутым ответом, а не только тесты.</li>
+        <li>Спросите, как будут показывать прогресс: пробники, баллы, темы.</li>
+        <li>Обещание «сто баллов за месяц» — повод насторожиться.</li>
+      </ol>
+    </div>
+  </div>
+  <h3 style="margin-top:5mm">Наш план на две недели</h3>
+  <table class="lines">
+    <thead><tr><th style="width:34mm">Тема</th><th>Когда занимаемся</th><th>Задания (банк ФИПИ, учебник)</th><th style="width:26mm">Получилось?</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <div class="box sun push">
+    <h3>Дальше</h3>
+    <p class="small" style="margin:0">Книги, онлайн-школы и курсы для подготовки к ОГЭ, ЕГЭ и олимпиадам мы собираем на <b>neirolanding.ru</b>, с подсказками, на что смотреть при выборе. Там же задача недели, которую можно решить вместе.</p>
+  </div>
+  <div class="foot"><span>Если сам всё забыл · стр. 7 · версия декабря 2026</span><b>Эврика</b></div>
+</section>
+
+<script src="/materials/materials.js" defer></script>
+</body>
+</html>

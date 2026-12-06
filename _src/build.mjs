@@ -23,6 +23,8 @@ function fail(lines){
 
 const site = readJson('site.json');
 const data = readJson('offers.json');
+// Бесплатные материалы (страницы лежат в public/materials/<id>/): необязательный файл
+const materials = fs.existsSync(path.join(ROOT, 'data', 'materials.json')) ? readJson('materials.json') : null;
 
 /* ---------- проверка данных ---------- */
 const errors = [];
@@ -176,6 +178,12 @@ const home = layout({
     ${data.problem.video ? `<a class="more" href="${esc(data.problem.video)}" target="_blank" rel="noopener">Разбор в видео</a>` : (site.youtube ? `<a class="more" href="${esc(site.youtube)}" target="_blank" rel="noopener">Больше задач на канале</a>` : '')}
   </section>` : ''}
 
+  ${materials?.items?.length ? `<section class="materials" id="materials" aria-labelledby="materials-h">
+    <h2 id="materials-h"><i>PDF.</i> ${esc(materials.title || 'Бесплатные материалы')}</h2>
+    ${materials.text ? `<p>${esc(materials.text)}</p>` : ''}
+    <ul>${materials.items.map(m => `<li><a href="${esc(m.url)}"><b>${esc(m.title)}</b><span>${esc(m.text || '')}</span>${m.meta ? `<em>${esc(m.meta)} · бесплатно</em>` : ''}</a></li>`).join('')}</ul>
+  </section>` : ''}
+
   ${data.audiences?.length ? `<div class="who-pick" id="who-pick" hidden>
     <span>Кто вы?</span>
     ${data.audiences.map(a => `<button type="button" data-aud="${esc(a.id)}" aria-pressed="false">${esc(a.label)}</button>`).join('')}
@@ -270,7 +278,7 @@ if (fs.existsSync(path.join(ROOT, 'public'))) fs.cpSync(path.join(ROOT, 'public'
 if (site.domain) {
   out('CNAME', site.domain + '\n');
   out('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n`);
-  out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/reklama/', '/privacy/', '/contacts/'].map(p => `  <url><loc>${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/reklama/', '/privacy/', '/contacts/', ...(materials?.items || []).map(m => m.url)].map(p => `  <url><loc>${base}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
 out('.nojekyll', '');
 
