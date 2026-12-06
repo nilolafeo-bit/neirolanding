@@ -1,3 +1,4 @@
 _src/dist/
 node_modules/
 .playwright-mcp/
+_src/.pdf-profile-*/

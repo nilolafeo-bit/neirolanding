@@ -41,8 +41,8 @@
     },
     {
       "id": "exams",
-      "title": "ЕГЭ и ОГЭ",
-      "lede": "Онлайн-школы, курсы и пособия для подготовки к экзаменам по математике, физике и информатике.",
+      "title": "Школа и ЕГЭ",
+      "lede": "Онлайн-занятия по математике, физике и информатике: от 8 класса до подготовки к ЕГЭ.",
       "note": {
         "title": "Перед тем как платить за курс",
         "items": [
@@ -59,8 +59,8 @@
     },
     {
       "id": "olymp",
-      "title": "Олимпиады",
-      "lede": "Кружки, сборники и курсы для тех, кому мало школьной программы.",
+      "title": "Олимпиады и мышление",
+      "lede": "Подготовка к олимпиадам и тренажёры для памяти и внимания.",
       "note": {
         "title": "Как готовиться к олимпиадам",
         "items": [
@@ -70,7 +70,9 @@
         ]
       },
       "for": [
-        "school"
+        "school",
+        "parent",
+        "student"
       ],
       "figure": 2
     },
@@ -148,6 +150,83 @@
       "advertiser": "ООО «Тестовый рекламодатель 3»",
       "inn": "0000000000",
       "erid": "TEST3xYz"
+    },
+    {
+      "id": "sotka-ege-math",
+      "section": "exams",
+      "art": "parabola",
+      "title": "Сотка: профильная математика, ЕГЭ",
+      "text": "Подготовка к ЕГЭ по профильной математике для 10–11 класса: онлайн-трансляции и записи уроков, план по номерам заданий, пробники. Начать можно с бесплатного вводного занятия.",
+      "tags": [
+        "10–11 класс",
+        "ЕГЭ",
+        "онлайн"
+      ],
+      "url": "https://ficca2021.com/g/tvbtu293z53aaf3fe9d58f43554cb4/?erid=5jtCeReNwxHpfQTFQGiRvQV&ulp=https%3A%2F%2Fsotkaonline.ru%2Fege%2F11class%2Fmatematika",
+      "advertiser": "ООО «СОТКА»",
+      "inn": "1660338214",
+      "erid": "5jtCeReNwxHpfQTFQGiRvQV"
+    },
+    {
+      "id": "sotka-8-physics",
+      "section": "exams",
+      "art": "pendulum",
+      "title": "Сотка: физика, 8 класс",
+      "text": "Занятия в прямом эфире с записью, чат для вопросов по домашним заданиям и ежемесячный отчёт для родителей. Начать можно с бесплатной проверки уровня знаний.",
+      "tags": [
+        "8 класс",
+        "онлайн"
+      ],
+      "url": "https://ficca2021.com/g/tvbtu293z53aaf3fe9d58f43554cb4/?erid=5jtCeReNwxHpfQTFQGiRvQV&ulp=https%3A%2F%2Fsotkaonline.ru%2Fmiddleschool%2F8class%2Ffizika",
+      "advertiser": "ООО «СОТКА»",
+      "inn": "1660338214",
+      "erid": "5jtCeReNwxHpfQTFQGiRvQV"
+    },
+    {
+      "id": "sotka-8-informatics",
+      "section": "exams",
+      "art": "bits",
+      "title": "Сотка: информатика, 8 класс",
+      "text": "Занятия в прямом эфире с записью, чат для вопросов по домашним заданиям и ежемесячный отчёт для родителей. Начать можно с бесплатной проверки уровня знаний.",
+      "tags": [
+        "8 класс",
+        "онлайн"
+      ],
+      "url": "https://ficca2021.com/g/tvbtu293z53aaf3fe9d58f43554cb4/?erid=5jtCeReNwxHpfQTFQGiRvQV&ulp=https%3A%2F%2Fsotkaonline.ru%2Fmiddleschool%2F8class%2Finformatika",
+      "advertiser": "ООО «СОТКА»",
+      "inn": "1660338214",
+      "erid": "5jtCeReNwxHpfQTFQGiRvQV"
+    },
+    {
+      "id": "sotka-olymp",
+      "section": "olymp",
+      "art": "star",
+      "title": "Сотка: подготовка к перечневым олимпиадам",
+      "text": "Для 8–11 класса по гуманитарным предметам: обществознание, право, история, английский язык, литература. Подключается только вместе с подпиской на подготовку к ЕГЭ или ОГЭ.",
+      "tags": [
+        "8–11 класс",
+        "гуманитарные предметы",
+        "онлайн"
+      ],
+      "url": "https://ficca2021.com/g/tvbtu293z53aaf3fe9d58f43554cb4/?erid=5jtCeReNwxHpfQTFQGiRvQV&ulp=https%3A%2F%2Fsotkaonline.ru%2Folimpiady",
+      "advertiser": "ООО «СОТКА»",
+      "inn": "1660338214",
+      "erid": "5jtCeReNwxHpfQTFQGiRvQV"
+    },
+    {
+      "id": "wikium",
+      "section": "olymp",
+      "art": "lissajous",
+      "title": "Викиум: тренажёры для памяти и внимания",
+      "text": "Онлайн-упражнения на память, внимание и мышление, около 15 минут в день. Программу тренировок подбирают после вводного тестирования.",
+      "tags": [
+        "дети и взрослые",
+        "онлайн"
+      ],
+      "url": "https://ewwhk.com/g/rzud0qs6fh3aaf3fe9d54bfa9a7f2b/?erid=25H8d7vbP8SRTvG4sCP46A",
+      "advertiser": "ООО «Викиум»",
+      "inn": "7725805647",
+      "erid": "25H8d7vbP8SRTvG4sCP46A"
     }
   ]
 }

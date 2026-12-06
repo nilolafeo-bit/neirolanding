@@ -82,3 +82,11 @@ mark{background:var(--sun-soft);padding:0 .6mm;border-radius:1mm;color:inherit}
   .sheet:last-child{break-after:auto;page-break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* панель: «Печать» и «Скачать PDF» */
+.bar .acts{display:flex;gap:8px;align-items:center}
+.bar .dl{min-height:44px;padding:0 20px;border-radius:999px;background:var(--sun);color:#14120a;font:600 15px var(--text);display:flex;align-items:center}
+.bar .dl:hover{color:#14120a;filter:brightness(1.05)}
+.bar button.ghost{background:none;border:1px solid #3a3940;color:#f2efe6;padding:0 16px}
+.bar button.ghost:hover{border-color:var(--sun);filter:none}
+@media (max-width:420px){.bar button.ghost{display:none}}

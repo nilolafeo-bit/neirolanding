@@ -174,9 +174,31 @@ main#content > :not([data-for]){order:99}
 .materials h2 i{font-weight:400;color:var(--sun)}
 .materials > p{color:var(--soft);max-width:64ch}
 .materials ul{list-style:none;display:grid;gap:12px}
-.materials a{display:grid;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:rgba(9,9,11,.6);transition:border-color .15s,transform .2s cubic-bezier(.2,.8,.2,1)}
-.materials a:hover{border-color:var(--sun);transform:translateY(-1px)}
+.materials li{display:grid;gap:6px;align-content:start;padding:18px;border:1px solid var(--line);border-radius:14px;background:rgba(9,9,11,.6)}
+.m-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.m-acts a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:600 15px var(--text);text-decoration:none;transition:background .15s,border-color .15s,color .15s}
+.m-dl{background:var(--sun);color:var(--on-sun)}
+.m-dl:hover,.m-dl:focus-visible{filter:brightness(1.06)}
+.m-dl svg{width:18px;height:18px}
+.m-open{border:1px solid var(--line-strong);color:var(--ink)}
+.m-open:hover,.m-open:focus-visible{border-color:var(--sun);color:var(--sun)}
 .materials b{font:700 19px/1.25 var(--display)}
 .materials span{color:var(--soft);font-size:15px}
 .materials em{font-style:normal;font-size:13px;color:var(--sun)}
-@media (min-width:760px){.materials{padding:32px}.materials h2{font-size:30px}.materials ul{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:760px){.materials{padding:32px}.materials h2{font-size:30px}.materials ul{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- иллюстрации карточек (build.mjs → ART) ---------- */
+.logo.art{border:1px solid var(--line);background:rgba(9,9,11,.7);padding:4px}
+.logo.art svg{width:100%;height:100%;overflow:visible}
+.js-art .art .d{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 45ms)}
+.js-art .offer.in .art .d{stroke-dashoffset:0}
+.art .swing{transform-origin:32px 8px;animation:swing 1.6s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.art .spin{transform-origin:32px 32px;animation:spin 48s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art .bit{animation:bit 4s steps(1) infinite;animation-delay:var(--d)}
+@keyframes bit{0%{fill:transparent;stroke:#3a3940}50%{fill:#f7d65a;stroke:#f7d65a}}
+@media (prefers-reduced-motion:reduce){
+  .art *{animation:none !important;transition:none !important}
+  .js-art .art .d{stroke-dashoffset:0}
+}

@@ -109,6 +109,31 @@ ${body}
 `;
 }
 
+/* ---------- иллюстрации к карточкам (поле "art" в offers.json) ----------
+   Рисуются нитями, как фон сайта. Линии с классом d «прорисовываются», когда карточка появляется на экране
+   (site.js ставит .in), остальное — тихая циклическая анимация. При prefers-reduced-motion всё статично. */
+const f1 = x => +x.toFixed(1);
+const ART = {
+  // огибающая отрезков — парабола (нитяная графика)
+  parabola: () => { let l = ''; for (let k = 0; k <= 11; k++) l += `<line class="d" style="--i:${k}" pathLength="1" x1="10" y1="${10 + 4 * k}" x2="${10 + 4 * k}" y2="54" stroke="${k % 3 ? '#f7d65a' : '#3fe0c5'}"/>`;
+    return `<g stroke-width="1" stroke-linecap="round" fill="none"><path d="M10 6V56H58" stroke="#3a3940"/>${l}</g>`; },
+  // маятник: нить, груз и дуга размаха
+  pendulum: () => `<g fill="none" stroke-linecap="round"><path class="d" pathLength="1" d="M17.8 43.2A38 38 0 0 0 46.2 43.2" stroke="#3a3940" stroke-dasharray="2 2.5"/><path d="M20 8H44" stroke="#bdb9ae" stroke-width="1.4"/>
+    <g class="swing"><path d="M32 8V44" stroke="#3fe0c5" stroke-width="1.2"/><circle cx="32" cy="48" r="5" fill="#f7d65a"/></g></g>`,
+  // двоичный счётчик: ячейки зажигаются по очереди
+  bits: () => { let r = ''; for (let i = 0; i < 16; i++) { const x = 10 + (i % 4) * 11.5, y = 10 + Math.floor(i / 4) * 11.5;
+      r += `<rect class="bit" style="--d:${((i * 7) % 16) * 0.25}s" x="${x}" y="${y}" width="9" height="9" rx="2"/>`; }
+    return `<g stroke="#3a3940" stroke-width="1" fill="transparent">${r}</g>`; },
+  // звезда {7/3} внутри окружности, медленно вращается
+  star: () => { const pt = k => { const a = 2 * Math.PI * k / 7 - Math.PI / 2; return `${f1(32 + 24 * Math.cos(a))} ${f1(32 + 24 * Math.sin(a))}`; };
+    let d = `M${pt(0)}`; for (let k = 1; k <= 7; k++) d += `L${pt((k * 3) % 7)}`;
+    return `<g class="spin" fill="none" stroke-linejoin="round"><circle cx="32" cy="32" r="24" stroke="#3a3940"/><path class="d" pathLength="1" d="${d}" stroke="#ff4fa3" stroke-width="1.2"/></g>`; },
+  // фигура Лиссажу (частоты 3 и 2) и точка, которая по ней бежит
+  lissajous: () => { let d = ''; for (let i = 0; i <= 120; i++) { const t = 2 * Math.PI * i / 120; d += `${i ? 'L' : 'M'}${f1(32 + 22 * Math.sin(3 * t))} ${f1(32 + 22 * Math.sin(2 * t))}`; }
+    return `<g fill="none"><path id="lj" class="d" pathLength="1" d="${d}" stroke="#3fe0c5" stroke-width="1.1"/><circle r="3" fill="#f7d65a"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#lj"/></animateMotion></circle></g>`; },
+};
+const artSvg = key => ART[key] ? `<svg viewBox="0 0 64 64" aria-hidden="true">${ART[key]()}</svg>` : '';
+
 /* подписи к фигурам фона (порядок как в site.js) */
 const FIGS = [
   'кардиоида. Соедините на окружности каждую точку k с точкой 2k, и нити сами сложатся в сердце.',
@@ -118,14 +143,20 @@ const FIGS = [
   'фигура Лиссажу: путь точки, которая колеблется по двум осям с частотами 3 и 2.',
 ];
 
+/* размер PDF материала (файлы делает make-pdf.mjs); нет файла — нет кнопки «Скачать» */
+const pdfSize = rel => { if (!rel) return ''; const f = path.join(ROOT, 'public', rel); if (!fs.existsSync(f)) { console.warn(`[33mВнимание:[0m нет файла ${rel} — запустите node _src/make-pdf.mjs`); return ''; }
+  const mb = fs.statSync(f).size / 1048576; return mb < 1 ? `${Math.max(1, Math.round(mb * 1024))} КБ` : `${mb.toFixed(1).replace('.', ',')} МБ`; };
+
 /* ---------- главная ---------- */
 const offers = (data.offers || []).filter(o => SHOW_TEST || !o.test);
+// разделы без предложений на сайте не показываем (с SHOW_TEST=1 показываем все, чтобы видеть заготовки)
+const sections = data.sections.filter(s => SHOW_TEST || offers.some(o => o.section === s.id));
 let n = 0;
-const sectionsHtml = data.sections.map((s, i) => {
+const sectionsHtml = sections.map((s, i) => {
   const items = offers.filter(o => o.section === s.id);
   const list = items.length ? `<ul class="offers">${items.map(o => { n++; return `
       <li class="offer">
-        <div class="logo" aria-hidden="true">${o.logo ? `<img src="${esc(o.logo)}" alt="" width="64" height="64" loading="lazy">` : 'лого'}</div>
+        <div class="logo${o.art ? ' art' : ''}" aria-hidden="true">${o.art ? artSvg(o.art) : o.logo ? `<img src="${esc(o.logo)}" alt="" width="64" height="64" loading="lazy">` : 'лого'}</div>
         <h3>${esc(o.title)}${o.test ? ' <span class="test">ТЕСТ</span>' : ''}</h3>
         ${o.text ? `<p>${esc(o.text)}</p>` : ''}
         ${o.tags?.length ? `<ul class="tags">${o.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -142,12 +173,12 @@ const sectionsHtml = data.sections.map((s, i) => {
   </section>`;
 }).join('');
 
-const toc = data.sections.map((s, i) => `<a href="#${esc(s.id)}" data-for="${esc((s.for||[]).join(' '))}"><i>§${i + 1}</i>${esc(s.title)}</a>`).join('');
-const first = data.sections[0]?.id || 'catalog';
+const toc = sections.map((s, i) => `<a href="#${esc(s.id)}" data-for="${esc((s.for||[]).join(' '))}"><i>§${i + 1}</i>${esc(s.title)}</a>`).join('');
+const first = sections[0]?.id || 'catalog';
 
 const home = layout({
-  title: `${site.name} — книги, курсы и подготовка по математике, физике и информатике`,
-  description: 'Книги, подготовка к ЕГЭ, ОГЭ и олимпиадам, курсы программирования и техника для учёбы. С короткими подсказками, как выбирать.',
+  title: `${site.name} — задачи, материалы и подготовка по математике, физике и информатике`,
+  description: 'Бесплатные материалы для печати, онлайн-занятия и подготовка к ЕГЭ, олимпиады и тренажёры для мышления. С короткими подсказками, как выбирать.',
   pathName: '/',
   body: `
   <section class="hero">
@@ -156,7 +187,7 @@ const home = layout({
     </div>
     <div class="hero-text">
       <h1>Всё <em>полезное</em> для тех, кто учит математику, физику и&nbsp;информатику</h1>
-      <p class="lede">Книги, подготовка к ЕГЭ, ОГЭ и олимпиадам, курсы программирования и техника для учёбы. С короткими подсказками, как выбирать.</p>
+      <p class="lede">Бесплатные материалы для печати, онлайн-занятия и подготовка к ЕГЭ, олимпиады и тренажёры для мышления. С короткими подсказками, как выбирать.</p>
       <a class="cta" href="#${esc(first)}">Смотреть подборку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
   </section>
@@ -165,9 +196,9 @@ const home = layout({
     <h2 id="what">Что это за страница</h2>
     <p>Мы собрали в одном месте то, что пригодится, если вы занимаетесь математикой, физикой или программированием: в школе, в вузе или просто для себя. В каждом разделе есть короткая заметка о том, на что смотреть при выборе. Часть ссылок партнёрские: это реклама, и она подписана у каждого предложения.</p>
     <ul class="who">
-      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#f7d65a" stroke-width="1"><path d="M4 40 L40 40 M4 40 L4 4"/><path d="M4 31 L13 40 M4 22 L22 40 M4 13 L31 40 M4 4 L40 40" opacity=".7"/></g></svg><div><b>Школьникам и студентам</b><span>Задачники, подготовка к экзаменам и олимпиадам, первые шаги в коде.</span></div></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#f7d65a" stroke-width="1"><path d="M4 40 L40 40 M4 40 L4 4"/><path d="M4 31 L13 40 M4 22 L22 40 M4 13 L31 40 M4 4 L40 40" opacity=".7"/></g></svg><div><b>Школьникам и студентам</b><span>Задачи с разбором, подготовка к экзаменам и олимпиадам.</span></div></li>
       <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#3fe0c5" stroke-width="1"><circle cx="22" cy="22" r="18"/><path d="M22 4 L22 40 M4 22 L40 22 M9 9 L35 35 M35 9 L9 35" opacity=".6"/></g></svg><div><b>Родителям</b><span>Понятные описания без обещаний «сто баллов за месяц» и подсказки, на что смотреть перед оплатой.</span></div></li>
-      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#ff4fa3" stroke-width="1"><path d="M4 22 Q13 2 22 22 T40 22"/><path d="M4 22 Q13 42 22 22 T40 22" opacity=".6"/></g></svg><div><b>Всем, кто любит науку</b><span>Научпоп, который интересно читать вечером, и вещи для домашних опытов.</span></div></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="#ff4fa3" stroke-width="1"><path d="M4 22 Q13 2 22 22 T40 22"/><path d="M4 22 Q13 42 22 22 T40 22" opacity=".6"/></g></svg><div><b>Всем, кто любит науку</b><span>Задачи на вечер и проверенные факты из научных подкастов в бесплатных PDF.</span></div></li>
     </ul>
   </section>
 
@@ -181,7 +212,11 @@ const home = layout({
   ${materials?.items?.length ? `<section class="materials" id="materials" aria-labelledby="materials-h">
     <h2 id="materials-h"><i>PDF.</i> ${esc(materials.title || 'Бесплатные материалы')}</h2>
     ${materials.text ? `<p>${esc(materials.text)}</p>` : ''}
-    <ul>${materials.items.map(m => `<li><a href="${esc(m.url)}"><b>${esc(m.title)}</b><span>${esc(m.text || '')}</span>${m.meta ? `<em>${esc(m.meta)} · бесплатно</em>` : ''}</a></li>`).join('')}</ul>
+    <ul>${materials.items.map(m => { const size = pdfSize(m.pdf); return `<li>
+      <b>${esc(m.title)}</b><span>${esc(m.text || '')}</span>
+      <em>${[m.meta, size, 'бесплатно'].filter(Boolean).map(esc).join(' · ')}</em>
+      <div class="m-acts">${m.pdf && size ? `<a class="m-dl" href="${esc(m.pdf)}" download="${esc(m.pdfName || '')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Скачать PDF</a>` : ''}<a class="m-open" href="${esc(m.url)}">Открыть на сайте</a></div>
+    </li>`; }).join('')}</ul>
   </section>` : ''}
 
   ${data.audiences?.length ? `<div class="who-pick" id="who-pick" hidden>
@@ -295,5 +330,5 @@ if (!SHOW_TEST && process.env.NO_PUBLISH !== '1' && fs.existsSync(path.join(SITE
 }
 
 const hidden = (data.offers || []).length - offers.length;
-console.log(`Готово: dist/ · разделов ${data.sections.length} · предложений на сайте ${offers.length}${hidden ? ` (тестовых скрыто: ${hidden}, показать: SHOW_TEST=1)` : ''}`);
+console.log(`Готово: dist/ · разделов ${sections.length} из ${data.sections.length} · предложений на сайте ${offers.length}${hidden ? ` (тестовых скрыто: ${hidden}, показать: SHOW_TEST=1)` : ''}`);
 if (!site.email) console.warn('\x1b[33mВнимание:\x1b[0m в data/site.json не указан email — на странице контактов его не будет.');

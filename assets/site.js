@@ -1,5 +1,16 @@
 /* Эврика: фон из нитей и подсветка оглавления. Без зависимостей. */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* иллюстрации карточек: прорисовка при появлении на экране */
+{
+  const cards = document.querySelectorAll('.offer');
+  if (cards.length && 'IntersectionObserver' in window && !reduce) {
+    document.documentElement.classList.add('js-art');
+    const artIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); artIO.unobserve(e.target); } }), {rootMargin: '0px 0px -15% 0px'});
+    cards.forEach(c => artIO.observe(c));
+  }
+  if (reduce) document.querySelectorAll('.art svg').forEach(s => s.pauseAnimations && s.pauseAnimations());
+}
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp = (a,b,t)=>a+(b-a)*t;
 const smooth = t => t*t*(3-2*t);
